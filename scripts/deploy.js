@@ -1,6 +1,7 @@
 const { ethers } = require('hardhat');
 const w3utils = require('web3-utils');
 const snx = require('synthetix');
+const { artifacts, contract, web3 } = require('hardhat');
 
 async function main() {
 	let accounts = await ethers.getSigners();
@@ -11,7 +12,7 @@ async function main() {
 	console.log('Account is:' + owner.address);
 	console.log('Network name:' + networkObj.name);
 
-	const addressResolver = snx.getTarget({ network, contract: 'AddressResolver' });
+	const addressResolver = snx.getTarget({ network, contract: 'ReadProxyAddressResolver' });
 	console.log('Found address resolver at:' + addressResolver.address);
 
 	const safeDecimalMath = snx.getTarget({ network, contract: 'SafeDecimalMath' });
@@ -78,19 +79,62 @@ async function main() {
 		binaryOptionMarketManagerDeployed.address
 	);
 
-	binaryOptionMarketFactoryDeployed.setBinaryOptionMarketManager(
+	const BinaryOptionMarketData = await ethers.getContractFactory('BinaryOptionMarketData');
+	const binaryOptionMarketData = await BinaryOptionMarketData.deploy();
+	await binaryOptionMarketData.deployed();
+
+	console.log('binaryOptionMarketData deployed to:', binaryOptionMarketData.address);
+
+	await binaryOptionMarketFactoryDeployed.setBinaryOptionMarketManager(
 		binaryOptionMarketManagerDeployed.address
 	);
-	binaryOptionMarketFactoryDeployed.setBinaryOptionMarketMastercopy(
+	await binaryOptionMarketFactoryDeployed.setBinaryOptionMarketMastercopy(
 		binaryOptionMarketMastercopyDeployed.address
 	);
-	binaryOptionMarketFactoryDeployed.setBinaryOptionMastercopy(
+	await binaryOptionMarketFactoryDeployed.setBinaryOptionMastercopy(
 		binaryOptionMastercopyDeployed.address
 	);
 
-	binaryOptionMarketManagerDeployed.setBinaryOptionsMarketFactory(
+	await binaryOptionMarketManagerDeployed.setBinaryOptionsMarketFactory(
 		binaryOptionMarketFactoryDeployed.address
 	);
+
+	await hre.run('verify:verify', {
+		address: binaryOptionMarketManagerDeployed.address,
+		constructorArguments: [
+			owner.address,
+			addressResolver.address,
+			maxOraclePriceAge,
+			expiryDuration,
+			maxTimeToMaturity,
+			creatorCapitalRequirement,
+			poolFee,
+			creatorFee,
+			feeAddress,
+		],
+	});
+
+	await hre.run('verify:verify', {
+		address: binaryOptionMarketFactoryDeployed.address,
+		constructorArguments: [owner.address],
+	});
+
+	await hre.run('verify:verify', {
+		address: binaryOptionMastercopyDeployed.address,
+		constructorArguments: [],
+		contract: 'contracts/BinaryOptionMastercopy.sol:BinaryOptionMastercopy',
+	});
+
+	await hre.run('verify:verify', {
+		address: binaryOptionMarketMastercopyDeployed.address,
+		constructorArguments: [],
+		contract: 'contracts/BinaryOptionMarketMastercopy.sol:BinaryOptionMarketMastercopy',
+	});
+
+	await hre.run('verify:verify', {
+		address: binaryOptionMarketData.address,
+		constructorArguments: [],
+	});
 }
 
 main()
