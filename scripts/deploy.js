@@ -102,6 +102,7 @@ async function main() {
 		binaryOptionMarketFactoryDeployed.address
 	);
 
+
 	await hre.run('verify:verify', {
 		address: binaryOptionMarketManagerDeployed.address,
 		constructorArguments: [
@@ -146,3 +147,10 @@ main()
 		console.error(error);
 		process.exit(1);
 	});
+
+
+function delay(time) {
+	return new Promise(function (resolve) {
+		setTimeout(resolve, time);
+	});
+}
