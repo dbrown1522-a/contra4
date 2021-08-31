@@ -13,8 +13,8 @@ const util = require('util');
 let managerAddress = '0x46d9DB2830C005e38878b241199bb09d9d355994'; //ropsten
 
 //mainnet
-let oracleContract = '0x56dd6586DB0D08c6Ce7B2f2805af28616E082455';
-let sportsJobId = '7dd85c2336ed43888905844e549479f1';
+let oracleContract = '0x240bae5a27233fd3ac5440b5a598467725f7d1cd';
+let sportsJobId = 'acf70463387c465d96d20987dfb752fa';
 
 async function main() {
 	let accounts = await ethers.getSigners();
@@ -45,21 +45,8 @@ async function main() {
 
 	console.log('found manager at:' + manager.address);
 
-	let IntegersContract = await ethers.getContractFactory('Integers');
-	const integersDeployed = await IntegersContract.deploy();
-	await integersDeployed.deployed();
-
-	console.log('integersDeployed deployed to:', integersDeployed.address);
-
 	let USOpenFeed = await ethers.getContractFactory('USOpenFeed');
-	const USOpenFeedDeployed = await USOpenFeed.deploy(
-		owner.address,
-		oracleContract,
-		toBytes32(sportsJobId),
-		w3utils.toWei('1'),
-		'2020'
-	);
-	await USOpenFeedDeployed.deployed();
+	const USOpenFeedDeployed = await USOpenFeed.attach('0xcbb917a76fce89575b3fcf7e51d6666ee0f5d2c8');
 
 	console.log('USOpenFeedDeployed deployed to:', USOpenFeedDeployed.address);
 
@@ -88,22 +75,6 @@ async function main() {
 	await createMarket(manager, maturityDate, fundingAmount, oracleAddress1);
 
 	//-----verifications
-
-	await hre.run('verify:verify', {
-		address: integersDeployed.address,
-	});
-
-	await hre.run('verify:verify', {
-		address: USOpenFeedDeployed.address,
-		constructorArguments: [
-			owner.address,
-			oracleContract,
-			toBytes32(sportsJobId),
-			w3utils.toWei('1'),
-			'2020',
-		],
-		contract: 'contracts/SportOracles/USOpenFeed.sol:USOpenFeed',
-	});
 
 	await hre.run('verify:verify', {
 		address: oracleAddress1,
