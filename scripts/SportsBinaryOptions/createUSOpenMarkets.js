@@ -10,7 +10,7 @@ const { toBytes32 } = require('../../index');
 const util = require('util');
 
 //let managerAddress = '0x46d9DB2830C005e38878b241199bb09d9d355994'; //kovan
-let managerAddress = '0x46d9DB2830C005e38878b241199bb09d9d355994'; //ropsten
+let managerAddress = '0x5ed98Ebb66A929758C7Fe5Ac60c979aDF0F4040a'; //ropsten
 
 //mainnet
 let oracleContract = '0x240bae5a27233fd3ac5440b5a598467725f7d1cd';
@@ -63,16 +63,21 @@ async function main() {
 	});
 	console.log('Done approving');
 
-	let oracleAddress1 = await createOracleInstance(
+	let oracleAddress1 = await USOpenFeedInstanceContract.attach('0x74559647364F527730e081946362210572FE5B72').address;
+
+	let oracleAddress3 = await USOpenFeedInstanceContract.attach('0xf0829013d884003ce4b2f9CB4De9229f5b44639C').address;
+	await createMarket(manager, maturityDate, fundingAmount, oracleAddress3);
+
+	let oracleAddress4 = await createOracleInstance(
 		USOpenFeedInstanceContract,
 		owner.address,
 		USOpenFeedDeployed.address,
-		w3utils.toWei('605658'),
-		'Dominic Thiem',
+		w3utils.toWei('262643'),
+		'Alexander Zverev',
 		'1',
-		'US Open 2020 winner'
+		'US Open 2021 winner'
 	);
-	await createMarket(manager, maturityDate, fundingAmount, oracleAddress1);
+	await createMarket(manager, maturityDate, fundingAmount, oracleAddress4);
 
 	//-----verifications
 
@@ -81,10 +86,10 @@ async function main() {
 		constructorArguments: [
 			owner.address,
 			USOpenFeedDeployed.address,
-			w3utils.toWei('605658'),
-			'Dominic Thiem',
+			w3utils.toWei('262643'),
+			'Novak Djokovic',
 			'1',
-			'US Open 2020 winner',
+			'US Open 2021 winner',
 		],
 		contract: 'contracts/SportOracles/USOpenFeedInstance.sol:USOpenFeedInstance',
 	});
