@@ -7,12 +7,13 @@ const { toBN } = web3.utils;
 
 const { toBytes32 } = require('../../index');
 
-//let managerAddress = '0x30C1d1BE9E33696F8dd9FDf3430c36FCd73436cB'; //kovan
-let managerAddress = '0x5ed98Ebb66A929758C7Fe5Ac60c979aDF0F4040a'; //ropsten
+// let managerAddress = '0x46d9DB2830C005e38878b241199bb09d9d355994'; //kovan
+// let managerAddress = '0x4E48FA3638939D2B8e0acE9ceed724c606FEf608'; //ropsten
+let managerAddress = '0x5ed98Ebb66A929758C7Fe5Ac60c979aDF0F4040a'; //real
 
 //kovan
-let oracleContract = '0xff07c97631ff3bab5e5e5660cdf47aded8d4d4fd';
-let sportsJobId = 'fcca08dd168a4bfd9ddc48ebfa142ed7';
+// let oracleContract = '0xff07c97631ff3bab5e5e5660cdf47aded8d4d4fd';
+// let sportsJobId = 'fcca08dd168a4bfd9ddc48ebfa142ed7';
 
 //mainnet
 let oracleContract = '0xE5f72FaE8BFc4140CcAd16AEc92215a0a8A75EC1';
@@ -27,7 +28,7 @@ async function main() {
 		network = 'mainnet';
 	}
 	let fundingAmount = w3utils.toWei('1');
-	if (network == 'homestead') {
+	if (network == 'mainnet') {
 		network = 'mainnet';
 		fundingAmount = w3utils.toWei('1000');
 	}
@@ -57,7 +58,7 @@ async function main() {
 		owner.address,
 		oracleContract,
 		toBytes32(sportsJobId),
-		w3utils.toWei('0.1'),
+		w3utils.toWei('1'),
 		'burned-eth',
 		false
 	);
@@ -78,16 +79,16 @@ async function main() {
 		EthBurnedOracleInstanceDeployed.address
 	);
 
-	let maturityDate = Math.round(Date.parse('09 AUG 2021 00:00:00 GMT') / 1000);
+	let maturityDate = Math.round(Date.parse('15 DEC 2021 00:00:00 GMT') / 1000);
 
 	const ProxyERC20sUSD = snx.getTarget({ network, contract: 'ProxyERC20sUSD' });
 	console.log('Found ProxyERC20sUSD at:' + ProxyERC20sUSD.address);
 	let abi = ['function approve(address _spender, uint256 _value) public returns (bool success)'];
 	let contract = new ethers.Contract(ProxyERC20sUSD.address, abi, owner);
-	await contract.approve(manager.address, w3utils.toWei('10000'), {
+	let approval = await contract.approve(manager.address, fundingAmount, {
 		from: owner.address,
 	});
-	console.log('Done approving');
+	approval.wait().then(console.log('Done approving'));
 
 	await createMarket(manager, maturityDate, fundingAmount, EthBurnedOracleInstanceDeployed.address);
 
@@ -95,9 +96,9 @@ async function main() {
 		address: EthBurnedFeedContractDeployed.address,
 		constructorArguments: [
 			owner.address,
-			'0xff07c97631ff3bab5e5e5660cdf47aded8d4d4fd',
-			toBytes32('fcca08dd168a4bfd9ddc48ebfa142ed7'),
-			w3utils.toWei('0.1'),
+			oracleContract,
+			toBytes32(sportsJobId),
+			w3utils.toWei('1'),
 			'burned-eth',
 			false,
 		],
