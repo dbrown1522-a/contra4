@@ -21,21 +21,25 @@ async function main() {
 
 	const priceFeedAddress = getTargetAddress('PriceFeed', network);
 	console.log('Found PriceFeed at:' + priceFeedAddress);
-
-	// We get the contract to deploy
-	const BinaryOptionMastercopy = await ethers.getContractFactory('BinaryOptionMastercopy');
-
-	const BinaryOptionMarketMastercopy = await ethers.getContractFactory(
-		'BinaryOptionMarketMastercopy',
-		{
-			libraries: {
-				SafeDecimalMath: safeDecimalMath.address,
-			},
-		}
-	);
-
-	const BinaryOptionMarketFactory = await ethers.getContractFactory('BinaryOptionMarketFactory');
-
+	
+	const MockPriceFeedAddress = getTargetAddress('MockPriceFeed', network);
+	console.log('Found MockPriceFeed at:' + MockPriceFeedAddress);
+	
+	const BinaryOptionMastercopyAddress = getTargetAddress('BinaryOptionMastercopy', network);
+	console.log('Found BinaryOptionMastercopy at:' + BinaryOptionMastercopyAddress);
+	
+	const BinaryOptionMarketMastercopyAddress = getTargetAddress('BinaryOptionMarketMastercopy', network);
+	console.log('Found BinaryOptionMarketMastercopy at:' + BinaryOptionMarketMastercopyAddress);
+	
+	const BinaryOptionMarketFactoryAddress = getTargetAddress('BinaryOptionMarketFactory', network);
+	console.log('Found BinaryOptionMarketFactory at:' + BinaryOptionMarketFactoryAddress);
+	
+	const BinaryOptionMarketManagerAddress = getTargetAddress('BinaryOptionMarketManager', network);
+	console.log('Found BinaryOptionMarketManager at:' + BinaryOptionMarketManagerAddress);
+	
+	const BinaryOptionMarketDataAddress = getTargetAddress('BinaryOptionMarketData', network);
+	console.log('Found BinaryOptionMarketData at:' + BinaryOptionMarketDataAddress);
+	
 	const day = 24 * 60 * 60;
 	const maxOraclePriceAge = 120 * 60; // Price updates are accepted from up to two hours before maturity to allow for delayed chainlink heartbeats.
 	const expiryDuration = 26 * 7 * day; // Six months to exercise options before the market is destructible.
@@ -45,38 +49,36 @@ async function main() {
 		creatorCapitalRequirement = w3utils.toWei('1000');
 	}
 
-	const BinaryOptionMarketManager = await ethers.getContractFactory('BinaryOptionMarketManager', {
-		libraries: {
-			SafeDecimalMath: safeDecimalMath.address,
-		},
-	});
-
-	const BinaryOptionMarketData = await ethers.getContractFactory('BinaryOptionMarketData');
-
-	// await hre.run('verify:verify', {
-	// 	address: binaryOptionMarketFactoryDeployed.address,
-	// 	constructorArguments: [owner.address],
-	// });
-
-	// await hre.run('verify:verify', {
-	// 	address: '0x10C3cdB9616E246E48b6012F58B40Cc2B3254063',
-	// 	constructorArguments: [],
-	// 	contract: "contracts/BinaryOptions/BinaryOptionMastercopy.sol:BinaryOptionMastercopy"
-	// });
 
 	await hre.run('verify:verify', {
-		address: '0xd051b22871f23d12eEdF54d695420F43C9d3C268',
+		address: MockPriceFeedAddress,
+		constructorArguments: [owner.address],
+	});
+
+	await hre.run('verify:verify', {
+		address: BinaryOptionMarketFactoryAddress,
+		constructorArguments: [owner.address],
+	});
+
+	await hre.run('verify:verify', {
+		address: BinaryOptionMastercopyAddress,
+		constructorArguments: [],
+		contract: "contracts/BinaryOptions/BinaryOptionMastercopy.sol:BinaryOptionMastercopy"
+	});
+
+	await hre.run('verify:verify', {
+		address: BinaryOptionMarketMastercopyAddress,
 		constructorArguments: [],
 		contract: "contracts/BinaryOptions/BinaryOptionMarketMastercopy.sol:BinaryOptionMarketMastercopy",
 	});
 
 	await hre.run('verify:verify', {
-		address: '0x43F0408cA92970EA198dAF6F41E024EF866178cD',
+		address: BinaryOptionMarketDataAddress,
 		constructorArguments: [],
 	});
 
 	await hre.run('verify:verify', {
-		address: '0xF0c573f825b9efE4Da8DDd161ff1ebb756233ecA',
+		address: BinaryOptionMarketManagerAddress,
 		constructorArguments: [
 			owner.address,
 			addressResolver.address,
@@ -86,6 +88,8 @@ async function main() {
 			creatorCapitalRequirement
 		],
 	});
+
+	
 }
 
 main()
