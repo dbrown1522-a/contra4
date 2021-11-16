@@ -38,6 +38,7 @@ async function main() {
 	
 	// const l2StandardBridgeArtifact = require(`../node_modules/@eth-optimism/contracts/artifacts/contracts/L2/messaging/L2StandardBridge.sol/L2StandardBridge.json`)
 	
+	// console.log(network_optimistic_kovan);
 	
 	const l1Wallet = new ethers.Wallet(user_key, network_kovan);
 	const l2Wallet = new ethers.Wallet(user_key, ethers.provider);
