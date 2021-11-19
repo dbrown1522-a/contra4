@@ -7,7 +7,7 @@
       "hash": "0x59b39a2e7c467f228a96734f4b340c978a835507000bf5892b97e11825244a03",
       "type": 0,
       "accessList": null,
-      "blockHash": "0x304213ef33dc033fb53f212cb8946b57447492cf51f7165e5304097ed48e0284",
+      "blockHash": "0xac87fade76776d4f71b2de2a99da714083401922f0a2bba080d2fae719c20fa4",
       "blockNumber": 2,
       "transactionIndex": 0,
       "confirmations": 1,
@@ -34,11 +34,17 @@
       "chainId": 31337
     }
   },
-  "proxies": [],
+  "proxies": [
+    {
+      "address": "0x9fE46736679d2D9a65F0992F2272dE9f3c7fa6e0",
+      "txHash": "0x8a2d070aebaaec97c03cb64f370c04344bd949d19dfade889f274ad61f464696",
+      "kind": "transparent"
+    }
+  ],
   "impls": {
-    "817b56d816f8ec17c650fb8d98cbc1cc4006348e290e56bc2f16173085b9393a": {
+    "420341173adab1f864fe0b2d5d38cd6a9affb72cb4e36f35655a419a5be646d2": {
       "address": "0x5FbDB2315678afecb367f032d93F642f64180aa3",
-      "txHash": "0x87ed60a47681a820c299c3b7fc1eb28bddcd84a277da36352f2a069a85d63dbf",
+      "txHash": "0x1ed0e4a9ec465db569098e4c58dbc7ce6ea0dfabbb4159554dee159d034c4ed5",
       "layout": {
         "storage": [
           {
@@ -104,13 +110,13 @@
           {
             "contract": "ProxyThalesExchanger",
             "label": "ThalesToken",
-            "type": "t_contract(IERC20)14713",
+            "type": "t_contract(IERC20)14706",
             "src": "contracts/exchange_L1_L2/ProxyThalesExchanger.sol:17"
           },
           {
             "contract": "ProxyThalesExchanger",
             "label": "OpThalesToken",
-            "type": "t_contract(IERC20)14713",
+            "type": "t_contract(IERC20)14706",
             "src": "contracts/exchange_L1_L2/ProxyThalesExchanger.sol:18"
           },
           {
@@ -127,7 +133,7 @@
           }
         ],
         "types": {
-          "t_contract(IERC20)14713": {
+          "t_contract(IERC20)14706": {
             "label": "contract IERC20"
           },
           "t_contract(iOVM_L1ERC20Bridge)2276": {
