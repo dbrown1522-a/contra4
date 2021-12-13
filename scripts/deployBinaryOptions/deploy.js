@@ -18,9 +18,9 @@ async function main() {
 		networkObj.name = 'optimisticKovan';
 		network = 'optimisticKovan';
 	}
-	if(networkObj.chainId == 10) {
-		networkObj.name = "optimistic";
-		network = 'optimistic'
+	if (networkObj.chainId == 10) {
+		networkObj.name = 'optimistic';
+		network = 'optimistic';
 	}
 
 	if (networkObj.chainId == 10) {
@@ -54,9 +54,6 @@ async function main() {
 		console.log('Found PriceFeed at:' + priceFeedAddress);
 	}
 
-	const ZeroExAddress = getTargetAddress('ZeroEx', network);
-	console.log('Found 0x at:' + ZeroExAddress);
-
 	// // We get the contract to deploy
 	const BinaryOptionMastercopy = await ethers.getContractFactory('BinaryOptionMastercopy');
 	const binaryOptionMastercopyDeployed = await BinaryOptionMastercopy.deploy();
@@ -80,13 +77,6 @@ async function main() {
 		network,
 		binaryOptionMarketMastercopyDeployed.address
 	);
-
-	const BinaryOptionMarketFactory = await ethers.getContractFactory('BinaryOptionMarketFactory');
-	const binaryOptionMarketFactoryDeployed = await BinaryOptionMarketFactory.deploy(owner.address);
-	await binaryOptionMarketFactoryDeployed.deployed();
-
-	console.log('BinaryOptionMarketFactory deployed to:', binaryOptionMarketFactoryDeployed.address);
-	setTargetAddress('BinaryOptionMarketFactory', network, binaryOptionMarketFactoryDeployed.address);
 
 	const day = 24 * 60 * 60;
 	const expiryDuration = 26 * 7 * day; // Six months to exercise options before the market is destructible.
@@ -124,6 +114,13 @@ async function main() {
 		});
 		
 
+	const BinaryOptionMarketFactory = await ethers.getContractFactory('BinaryOptionMarketFactory');
+	const binaryOptionMarketFactoryDeployed = await BinaryOptionMarketFactory.deploy(owner.address);
+	await binaryOptionMarketFactoryDeployed.deployed();
+
+	console.log('BinaryOptionMarketFactory deployed to:', binaryOptionMarketFactoryDeployed.address);
+	setTargetAddress('BinaryOptionMarketFactory', network, binaryOptionMarketFactoryDeployed.address);
+
 	const BinaryOptionMarketData = await ethers.getContractFactory('BinaryOptionMarketData');
 	const binaryOptionMarketData = await BinaryOptionMarketData.deploy();
 	await binaryOptionMarketData.deployed();
@@ -138,6 +135,13 @@ async function main() {
 	await tx.wait().then(e => {
 		console.log('BinaryOptionMarketFactory: setBinaryOptionMarketManager');
 	});
+	tx = await binaryOptionMarketManagerDeployed.setBinaryOptionsMarketFactory(
+		binaryOptionMarketFactoryDeployed.address
+	);
+	await tx.wait().then(e => {
+		console.log('BinaryOptionMarketManager: setBinaryOptionsMarketFactory');
+	});
+
 	tx = await binaryOptionMarketFactoryDeployed.setBinaryOptionMarketMastercopy(
 		binaryOptionMarketMastercopyDeployed.address
 	);
@@ -150,20 +154,7 @@ async function main() {
 	await tx.wait().then(e => {
 		console.log('BinaryOptionMarketFactory: setBinaryOptionMastercopy');
 	});
-	tx = await binaryOptionMarketManagerDeployed.setBinaryOptionsMarketFactory(
-		binaryOptionMarketFactoryDeployed.address
-	);
-	await tx.wait().then(e => {
-		console.log('BinaryOptionMarketManager: setBinaryOptionsMarketFactory');
-	});
 
-	if (ZeroExAddress) {
-		tx = await binaryOptionMarketManagerDeployed.setZeroExAddress(ZeroExAddress);
-
-		await tx.wait().then(e => {
-			console.log('BinaryOptionMarketFactory: setZeroExAddress');
-		});
-	}
 	if (network == 'ropsten') {
 		await hre.run('verify:verify', {
 			address: priceFeedAddress,
@@ -174,19 +165,6 @@ async function main() {
 	await hre.run('verify:verify', {
 		address: binaryOptionMarketFactoryDeployed.address,
 		constructorArguments: [owner.address],
-	});
-
-	await hre.run('verify:verify', {
-		address: binaryOptionMastercopyDeployed.address,
-		constructorArguments: [],
-		contract: 'contracts/BinaryOptions/BinaryOptionMastercopy.sol:BinaryOptionMastercopy',
-	});
-
-	await hre.run('verify:verify', {
-		address: binaryOptionMarketMastercopyDeployed.address,
-		constructorArguments: [],
-		contract:
-			'contracts/BinaryOptions/BinaryOptionMarketMastercopy.sol:BinaryOptionMarketMastercopy',
 	});
 
 	await hre.run('verify:verify', {
@@ -204,6 +182,19 @@ async function main() {
 			maxTimeToMaturity,
 			creatorCapitalRequirement,
 		],
+	});
+
+	await hre.run('verify:verify', {
+		address: binaryOptionMastercopyDeployed.address,
+		constructorArguments: [],
+		contract: 'contracts/BinaryOptions/BinaryOptionMastercopy.sol:BinaryOptionMastercopy',
+	});
+
+	await hre.run('verify:verify', {
+		address: binaryOptionMarketMastercopyDeployed.address,
+		constructorArguments: [],
+		contract:
+			'contracts/BinaryOptions/BinaryOptionMarketMastercopy.sol:BinaryOptionMarketMastercopy',
 	});
 }
 
