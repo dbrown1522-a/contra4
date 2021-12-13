@@ -54,9 +54,6 @@ async function main() {
 		console.log('Found PriceFeed at:' + priceFeedAddress);
 	}
 
-	const ZeroExAddress = getTargetAddress('ZeroEx', network);
-	console.log('Found 0x at:' + ZeroExAddress);
-
 	// // We get the contract to deploy
 	const BinaryOptionMastercopy = await ethers.getContractFactory('BinaryOptionMastercopy');
 	const binaryOptionMastercopyDeployed = await BinaryOptionMastercopy.deploy();
@@ -80,13 +77,6 @@ async function main() {
 		network,
 		binaryOptionMarketMastercopyDeployed.address
 	);
-
-	const BinaryOptionMarketFactory = await ethers.getContractFactory('BinaryOptionMarketFactory');
-	const binaryOptionMarketFactoryDeployed = await BinaryOptionMarketFactory.deploy(owner.address);
-	await binaryOptionMarketFactoryDeployed.deployed();
-
-	console.log('BinaryOptionMarketFactory deployed to:', binaryOptionMarketFactoryDeployed.address);
-	setTargetAddress('BinaryOptionMarketFactory', network, binaryOptionMarketFactoryDeployed.address);
 
 	const day = 24 * 60 * 60;
 	const expiryDuration = 26 * 7 * day; // Six months to exercise options before the market is destructible.
@@ -125,53 +115,48 @@ async function main() {
 			console.log('BinaryOptionMarketManager: whitelistedAddresses set');
 		});
 
-		const BinaryOptionMarketData = await ethers.getContractFactory('BinaryOptionMarketData');
-		const binaryOptionMarketData = await BinaryOptionMarketData.deploy();
-		await binaryOptionMarketData.deployed();
 
-		console.log('binaryOptionMarketData deployed to:', binaryOptionMarketData.address);
+	const BinaryOptionMarketFactory = await ethers.getContractFactory('BinaryOptionMarketFactory');
+	const binaryOptionMarketFactoryDeployed = await BinaryOptionMarketFactory.deploy(owner.address);
+	await binaryOptionMarketFactoryDeployed.deployed();
 
-		setTargetAddress('BinaryOptionMarketData', network, binaryOptionMarketData.address);
+	console.log('BinaryOptionMarketFactory deployed to:', binaryOptionMarketFactoryDeployed.address);
+	setTargetAddress('BinaryOptionMarketFactory', network, binaryOptionMarketFactoryDeployed.address);
 
-		let tx = await binaryOptionMarketFactoryDeployed.setBinaryOptionMarketManager(
-			binaryOptionMarketManagerDeployed.address
-		);
-		await tx.wait().then(e => {
-			console.log('BinaryOptionMarketFactory: setBinaryOptionMarketManager');
-		});
-		tx = await binaryOptionMarketFactoryDeployed.setBinaryOptionMarketMastercopy(
-			binaryOptionMarketMastercopyDeployed.address
-		);
-		await tx.wait().then(e => {
-			console.log('BinaryOptionMarketFactory: setBinaryOptionMarketMastercopy');
-		});
-		tx = await binaryOptionMarketFactoryDeployed.setBinaryOptionMastercopy(
-			binaryOptionMastercopyDeployed.address
-		);
-		await tx.wait().then(e => {
-			console.log('BinaryOptionMarketFactory: setBinaryOptionMastercopy');
-		});
-		tx = await binaryOptionMarketManagerDeployed.setBinaryOptionsMarketFactory(
-			binaryOptionMarketFactoryDeployed.address
-		);
-		await tx.wait().then(e => {
-			console.log('BinaryOptionMarketManager: setBinaryOptionsMarketFactory');
-		});
+	const BinaryOptionMarketData = await ethers.getContractFactory('BinaryOptionMarketData');
+	const binaryOptionMarketData = await BinaryOptionMarketData.deploy();
 
-		if (ZeroExAddress) {
-			tx = await binaryOptionMarketManagerDeployed.setZeroExAddress(ZeroExAddress);
+  console.log('binaryOptionMarketData deployed to:', binaryOptionMarketData.address);
 
-			await tx.wait().then(e => {
-				console.log('BinaryOptionMarketFactory: setZeroExAddress');
-			});
-		}
-		if (network == 'ropsten') {
-			await hre.run('verify:verify', {
-				address: priceFeedAddress,
-				constructorArguments: [owner.address],
-			});
-		}
+	setTargetAddress('BinaryOptionMarketData', network, binaryOptionMarketData.address);
 
+	let tx = await binaryOptionMarketFactoryDeployed.setBinaryOptionMarketManager(
+		binaryOptionMarketManagerDeployed.address
+	);
+	await tx.wait().then(e => {
+		console.log('BinaryOptionMarketFactory: setBinaryOptionMarketManager');
+	});
+	tx = await binaryOptionMarketManagerDeployed.setBinaryOptionsMarketFactory(
+		binaryOptionMarketFactoryDeployed.address
+	);
+	await tx.wait().then(e => {
+		console.log('BinaryOptionMarketManager: setBinaryOptionsMarketFactory');
+	});
+
+	tx = await binaryOptionMarketFactoryDeployed.setBinaryOptionMarketMastercopy(
+		binaryOptionMarketMastercopyDeployed.address
+	);
+	await tx.wait().then(e => {
+		console.log('BinaryOptionMarketFactory: setBinaryOptionMarketMastercopy');
+	});
+	tx = await binaryOptionMarketFactoryDeployed.setBinaryOptionMastercopy(
+		binaryOptionMastercopyDeployed.address
+	);
+	await tx.wait().then(e => {
+		console.log('BinaryOptionMarketFactory: setBinaryOptionMastercopy');
+	});
+
+	if (network == 'ropsten') {
 		await hre.run('verify:verify', {
 			address: binaryOptionMarketFactoryDeployed.address,
 			constructorArguments: [owner.address],
@@ -208,12 +193,41 @@ async function main() {
 		});
 	}
 
-	main()
-		.then(() => process.exit(0))
-		.catch(error => {
-			console.error(error);
-			process.exit(1);
-		});
+	await hre.run('verify:verify', {
+		address: binaryOptionMarketFactoryDeployed.address,
+		constructorArguments: [owner.address],
+	});
+
+	await hre.run('verify:verify', {
+		address: binaryOptionMarketData.address,
+		constructorArguments: [],
+	});
+
+	await hre.run('verify:verify', {
+		address: binaryOptionMarketManagerDeployed.address,
+		constructorArguments: [
+			owner.address,
+			ProxyERC20sUSDaddress,
+			priceFeedAddress,
+			expiryDuration,
+			maxTimeToMaturity,
+			creatorCapitalRequirement,
+		],
+	});
+
+	await hre.run('verify:verify', {
+		address: binaryOptionMastercopyDeployed.address,
+		constructorArguments: [],
+		contract: 'contracts/BinaryOptions/BinaryOptionMastercopy.sol:BinaryOptionMastercopy',
+	});
+
+	await hre.run('verify:verify', {
+		address: binaryOptionMarketMastercopyDeployed.address,
+		constructorArguments: [],
+		contract:
+			'contracts/BinaryOptions/BinaryOptionMarketMastercopy.sol:BinaryOptionMarketMastercopy',
+	});
+}
 
 	function delay(time) {
 		return new Promise(function(resolve) {
