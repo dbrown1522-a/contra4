@@ -44,13 +44,14 @@ async function main() {
 
 	let ThalesAMM_deployed = ThalesAMM.attach(thalesAmmAddress);
 
-	let tx = await ThalesAMM_deployed.setSafeBox('0x8314125C8B68aF2AfD0D151eb4A551E88128A2aE');
+	let safeBoxAddress = getTargetAddress('SafeBox', network);
+
+	let tx = await ThalesAMM_deployed.setSafeBox(safeBoxAddress);
 	await tx.wait().then(e => {
 		console.log('ThalesAMM: setSafeBox');
 	});
 
-
-	 tx = await ThalesAMM_deployed.setSafeBoxImpact(w3utils.toWei('0.01'));
+	tx = await ThalesAMM_deployed.setSafeBoxImpact(w3utils.toWei('0.01'));
 	await tx.wait().then(e => {
 		console.log('ThalesAMM: setSafeBoxImpact');
 	});
@@ -59,18 +60,6 @@ async function main() {
 	await tx.wait().then(e => {
 		console.log('ThalesAMM: setMinSpread');
 	});
-
-
-	tx = await ThalesAMM_deployed.setMaxSpread(w3utils.toWei('0.12'));
-	await tx.wait().then(e => {
-		console.log('ThalesAMM: setMaxSpread');
-	});
-
-	tx = await ThalesAMM_deployed.setCapPerMarket(w3utils.toWei('100'));
-	await tx.wait().then(e => {
-		console.log('ThalesAMM: setCapPerMarket');
-	});
-
 
 	try {
 		await hre.run('verify:verify', {
