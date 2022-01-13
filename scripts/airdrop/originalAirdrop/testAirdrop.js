@@ -1,10 +1,10 @@
 const { MerkleTree } = require('merkletreejs');
 const keccak256 = require('keccak256');
 const { web3, ethers } = require('hardhat');
-const { deployArgs, bn, deploy, bnDecimal } = require('../snx-data/xsnx-snapshot/helpers');
+const { deployArgs, bn, deploy, bnDecimal } = require('../../snx-data/xsnx-snapshot/helpers');
 
 // snapshot of user addresses balances of SNX
-const historicalSnapshot = require('../snx-data/historical_snx.json');
+const historicalSnapshot = require('../../snx-data/historical_snx.json');
 
 const THALES_AMOUNT = web3.utils.toWei('200');
 
