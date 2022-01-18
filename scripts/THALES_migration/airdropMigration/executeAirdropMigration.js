@@ -1,59 +1,110 @@
 const { MerkleTree } = require('merkletreejs');
 const keccak256 = require('keccak256');
 const { web3 } = require('hardhat');
-const Big = require('big.js');
+const { deployArgs, bn } = require('../../snx-data/xsnx-snapshot/helpers');
+const { getTargetAddress, setTargetAddress } = require('../../helpers.js');
 
-const {
-  numberExponentToLarge,
-  txLog,
-  getTargetAddress,
-  setTargetAddress,
-} = require('../../helpers.js');
+let airdropMigration = require('./airdropMigration.json');
 
-const migrationInput = require('scripts/THALES_migration/migrationSnapshot.json');
+// maybe just calculate this based on the number od addreeses, total amount is 2 million
+const THALES_AMOUNT = web3.utils.toWei('137');
 
 const fs = require('fs');
 
+async function deploy_airdrop() {
+	let accounts = await ethers.getSigners();
+	let networkObj = await ethers.provider.getNetwork();
+	let network = networkObj.name;
 
-async function executeStakingAndEscrowMigration() {
-  let accounts = await ethers.getSigners();
-  let networkObj = await ethers.provider.getNetwork();
-  let network = networkObj.name;
-  let owner = accounts[0];
+	if (network == 'homestead') {
+		network = 'mainnet';
+	}
 
-  let userBalanceAndHashes = [];
-  let userBalanceHashes = [];
-  let i = 0;
-  let totalBalance = Big(0);
+	if (networkObj.chainId == 69) {
+		networkObj.name = 'optimisticKovan';
+		network = 'optimisticKovan';
+	}
+	if (networkObj.chainId == 10) {
+		networkObj.name = 'optimistic';
+		network = 'optimistic';
+	}
 
-  if (network === 'homestead') {
-    network = 'mainnet';
-  } else if (network === 'unknown') {
-    network = 'localhost';
-  }
-  console.log('Network name:' + network);
+	console.log('Network name:' + network);
 
-  // attach contracts
-  const THALES = getTargetAddress('Thales', network);
-  const ONGOING_AIRDROP = getTargetAddress('OngoingAirdrop', network);
-  const STAKING_THALES = getTargetAddress('StakingThales', network);
+	let owner = accounts[0];
 
-  const stakingThalesABI = require('../../abi/StakingThales.json');
+	let userBalanceAndHashes = [];
+	let userBalanceHashes = [];
+	let i = 0;
+	let totalBalance = bn(0);
 
-  const stakingThalesContract = new web3.eth.Contract(stakingThalesABI, STAKING_THALES);
+	// merge all addresses into final snapshot
+	// get list of leaves for the merkle trees using index, address and token balance
+	// encode user address and balance using web3 encodePacked
+	let duplicateCheckerSet = new Set();
+	for (let aidropMigratee of airdropMigration) {
+		let address = aidropMigratee.address;
+		address = address.toLowerCase();
+		if (duplicateCheckerSet.has(address)||aidropMigratee.isContract) {
+			// dont airdrop same address more than once
+			continue;
+		} else {
+			duplicateCheckerSet.add(address);
+		}
+		let hash = keccak256(web3.utils.encodePacked(i, address, THALES_AMOUNT));
+		let balance = {
+			address: address,
+			balance: THALES_AMOUNT,
+			hash: hash,
+			proof: '',
+			index: i,
+		};
+		userBalanceHashes.push(hash);
+		userBalanceAndHashes.push(balance);
+		totalBalance = totalBalance.add(THALES_AMOUNT);
+		++i;
+	}
 
-  const StakingThales = await ethers.getContractFactory('StakingThales');
-  let stakingThales = await StakingThales.attach(STAKING_THALES);
+	// create merkle tree
+	const merkleTree = new MerkleTree(userBalanceHashes, keccak256, {
+		sortLeaves: true,
+		sortPairs: true,
+	});
 
-  const Thales = await ethers.getContractFactory('Thales');
-  let thales = await Thales.attach(THALES);
+	for (let ubh in userBalanceAndHashes) {
+		userBalanceAndHashes[ubh].proof = merkleTree.getHexProof(userBalanceAndHashes[ubh].hash);
+	}
+	fs.writeFileSync(
+		`scripts/THALES_migration/airdropMigration/airdrop-hashes-l2.json`,
+		JSON.stringify(userBalanceAndHashes),
+		function(err) {
+			if (err) return console.log(err);
+		}
+	);
 
-  // get stakers from StakingThales from last period
+	// Get tree root
+	const root = merkleTree.getHexRoot();
+	console.log('tree root:', root);
+
+	const thalesAddress = getTargetAddress('OpThales_L2', network);
+	console.log('thales address:', thalesAddress);
+
+	// deploy Airdrop contract
+	const airdrop = await deployArgs('Airdrop', owner.address, thalesAddress, root);
+	await airdrop.deployed();
+	console.log('OptimisticAirdrop deployed at', airdrop.address);
+	// update deployments.json file
+	setTargetAddress('OptimisticAirdrop', network, airdrop.address);
+
+	await hre.run('verify:verify', {
+		address: airdrop.address,
+		constructorArguments: [owner.address, thalesAddress, root],
+	});
 }
 
-executeStakingAndEscrowMigration()
-  .then(() => process.exit(0))
-  .catch(error => {
-    console.error(error);
-    process.exit(1);
-  });
+deploy_airdrop()
+	.then(() => process.exit(0))
+	.catch(error => {
+		console.error(error);
+		process.exit(1);
+	});
