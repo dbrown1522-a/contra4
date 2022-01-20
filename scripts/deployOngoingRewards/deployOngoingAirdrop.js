@@ -19,15 +19,22 @@ async function deploy_ongoing_airdrop() {
 	let THALES, Thales;
 	if (network === 'homestead') {
 		network = 'mainnet';
-	} else if (network === 'unknown') {
-		network = 'localhost';
-		THALES = getTargetAddress('OpThales_L1', network);
-		Thales = await ethers.getContractFactory('Thales');
 	}
 	else if (networkObj.chainId == 69) {
 		network = 'optimisticKovan';
 		THALES = getTargetAddress('OpThales_L2', network);
-		Thales = await ethers.getContractFactory('OpThales_L2');
+		Thales = await ethers.getContractFactory('/contracts/Token/OpThales_L2.sol:OpThales');;
+	}
+	else if (networkObj.chainId == 10) {
+		networkObj.name = 'optimistic';
+		network = 'optimistic';
+		THALES = getTargetAddress('OpThales_L2', network);
+		Thales = await ethers.getContractFactory('/contracts/Token/OpThales_L2.sol:OpThales');;
+	}
+	else if (network === 'unknown') {
+		network = 'localhost';
+		THALES = getTargetAddress('Thales', network);
+		Thales = await ethers.getContractFactory('Thales');
 	}
 	console.log('Network name:' + network);
 
@@ -92,7 +99,7 @@ async function deploy_ongoing_airdrop() {
 		}
 	);
 
-	
+	console.log("Thales Address: ", THALES);
 	let thales = await Thales.attach(THALES);
 
 	const ongoingAirdrop = await deployArgs('OngoingAirdrop', owner.address, thales.address, root);
@@ -105,14 +112,14 @@ async function deploy_ongoing_airdrop() {
 
 	// deploy EscrowThales
 	const EscrowThales = await ethers.getContractFactory('EscrowThales');
-	const EscrowAddress = getTargetAddress('OpThales_L2', network);
+	const EscrowAddress = getTargetAddress('EscrowThales', network);
 	const escrowThales = await EscrowThales.attach(EscrowAddress);
-	console.log('EscrowThales deployed at', escrowThales.address);
+	console.log('EscrowThales attached at', escrowThales.address);
 	// update deployments.json file
 	// setTargetAddress('EscrowThales', network, escrowThales.address);
 
 	// set OngoingAirdrop address
-	let tx = await escrowThales.setAirdropContract(ongoingAirdrop.address);
+	let tx = await escrowThales.setAirdropContract(ongoingAirdrop.address, {from:owner.address});
 	await tx.wait().then(e => {
 		console.log('EscrowThales: setAirdropContract');
 	});
