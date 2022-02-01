@@ -28,7 +28,6 @@ async function executeStakingAndEscrowMigration() {
 	let i = 0;
 	let totalBalance = Big(0);
 
-	let ethToSend = ethers.utils.parseUnits('0.0039');
 	if (network == 'homestead') {
 		network = 'mainnet';
 	}
@@ -36,7 +35,6 @@ async function executeStakingAndEscrowMigration() {
 	if (networkObj.chainId == 69) {
 		networkObj.name = 'optimisticKovan';
 		network = 'optimisticKovan';
-		ethToSend = ethers.utils.parseUnits('0.000039');
 	}
 	if (networkObj.chainId == 10) {
 		networkObj.name = 'optimistic';
@@ -65,87 +63,74 @@ async function executeStakingAndEscrowMigration() {
 
 	i = 0;
 	for (let migratedStakerOrEscrower of migrationInput) {
-		if (migratedStakerOrEscrower.isContract) {
-			console.log('Skipping ' + migratedStakerOrEscrower.wallet + ' as its a contract!');
-			continue;
-		}
-
-		if (processedWallets.includes(migratedStakerOrEscrower.wallet)) {
-			console.log('Skipping ' + migratedStakerOrEscrower.wallet + ' as it was already processed');
-			continue;
-		}
-		//send directly if not a staker
-		console.log('Processing migratedStakerOrEscrower ' + migratedStakerOrEscrower.wallet);
-		if (migratedStakerOrEscrower.unstaking) {
-			console.log('Sending unstaking THALES directly to  ' + migratedStakerOrEscrower.wallet);
-			let tx = await thales.transfer(
-				migratedStakerOrEscrower.wallet,
-				migratedStakerOrEscrower.unstakingAmount + ''
-			);
-			tx.wait().then(e => {
-				txLog(tx, 'thales: transfer ' + migratedStakerOrEscrower.wallet);
-			});
-		}
-
-		if (
-			migratedStakerOrEscrower.totalStaked == '0' &&
-			migratedStakerOrEscrower.totalEscrowed != '0'
-		) {
-			console.log('Sending THALES directly to  ' + migratedStakerOrEscrower.wallet);
-			let tx = await thales.transfer(
-				migratedStakerOrEscrower.wallet,
-				migratedStakerOrEscrower.totalEscrowed + ''
-			);
-			tx.wait().then(e => {
-				txLog(tx, 'thales: transfer ' + migratedStakerOrEscrower.wallet);
-			});
-		}
-		//else put to staked and send $10 ETH if the staker has none
-		else {
-			if (migratedStakerOrEscrower.totalStaked != '0') {
-				let escrowed;
-				if (migratedStakerOrEscrower.totalEscrowed === undefined) {
-					escrowed = BigNumber.from(0);
-				} else {
-					escrowed = BigNumber.from(migratedStakerOrEscrower.totalEscrowed);
+		let successfullyProcessed = false;
+		while (!successfullyProcessed) {
+			try {
+				if (migratedStakerOrEscrower.isContract) {
+					console.log('Skipping ' + migratedStakerOrEscrower.wallet + ' as its a contract!');
+					successfullyProcessed = true;
+					continue;
 				}
-				console.log('Escrowed is ' + escrowed);
-				let staked = BigNumber.from(migratedStakerOrEscrower.totalStaked);
-				let totalAmount = escrowed.add(staked);
-				console.log('totalAmount is ' + totalAmount.toString());
-				let tx = await stakingThales.stakeOnBehalf(
-					totalAmount.toString(),
-					migratedStakerOrEscrower.wallet
-				);
-				await tx.wait().then(e => {
-					txLog(tx, 'stakingThales: stakeOnBehalf ' + i);
-				});
 
-				const balance = await ethers.provider.getBalance(migratedStakerOrEscrower.wallet);
-				console.log('ETH balance of ' + migratedStakerOrEscrower.wallet + ' is ' + balance);
+				if (processedWallets.includes(migratedStakerOrEscrower.wallet)) {
+					console.log(
+						'Skipping ' + migratedStakerOrEscrower.wallet + ' as it was already processed'
+					);
+					successfullyProcessed = true;
+					continue;
+				}
+				//send directly if not a staker
+				console.log('Processing migratedStakerOrEscrower ' + migratedStakerOrEscrower.wallet);
 
-				if (balance == 0) {
-					await delay(5000);
-					tx = await owner.sendTransaction({
-						to: migratedStakerOrEscrower.wallet,
-						value: ethToSend,
-					});
+				if (migratedStakerOrEscrower.totalStaked != '0') {
+					let stakedBalanceOfBN = await stakingThales.stakedBalanceOf(
+						migratedStakerOrEscrower.wallet
+					);
+					let stakedBalanceOf = stakedBalanceOfBN / 1e18;
+					if (stakedBalanceOf > 0) {
+						console.log(
+							'Skipping ' + migratedStakerOrEscrower.wallet + ' as it already has staked balance!'
+						);
+						successfullyProcessed = true;
+						continue;
+					}
+
+					let escrowed;
+					if (migratedStakerOrEscrower.totalEscrowed === undefined) {
+						escrowed = BigNumber.from(0);
+					} else {
+						escrowed = BigNumber.from(migratedStakerOrEscrower.totalEscrowed);
+					}
+					console.log('Escrowed is ' + escrowed);
+					let staked = BigNumber.from(migratedStakerOrEscrower.totalStaked);
+					let totalAmount = escrowed.add(staked);
+					console.log('totalAmount is ' + totalAmount.toString());
+					let tx = await stakingThales.stakeOnBehalf(
+						totalAmount.toString(),
+						migratedStakerOrEscrower.wallet
+					);
 					await tx.wait().then(e => {
-						txLog(tx, 'send ETH to ' + migratedStakerOrEscrower.wallet);
+						txLog(tx, 'stakingThales: stakeOnBehalf ' + i);
 					});
+					await delay(2000);
 				}
+				successfullyProcessed = true;
+			} catch (e) {
+				console.log(e);
+				await delay(5000);
 			}
 		}
-		processedWallets.push(migratedStakerOrEscrower.wallet);
-		fs.writeFileSync(
-			'scripts/THALES_migration/stakingEscrowMigration/processedWallets.json',
-			JSON.stringify(processedWallets),
-			function(err) {
-				if (err) return console.log(err);
-			}
-		);
+		if (!processedWallets.includes(migratedStakerOrEscrower.wallet)) {
+			processedWallets.push(migratedStakerOrEscrower.wallet);
+			fs.writeFileSync(
+				'scripts/THALES_migration/stakingEscrowMigration/processedWallets.json',
+				JSON.stringify(processedWallets),
+				function(err) {
+					if (err) return console.log(err);
+				}
+			);
+		}
 		i++;
-		await delay(10000);
 	}
 }
 
