@@ -70,6 +70,31 @@
         "type": "bytes32"
       },
       {
+        "internalType": "uint256",
+        "name": "_endOfPositioning",
+        "type": "uint256"
+      },
+      {
+        "internalType": "uint256",
+        "name": "_marketMaturityDate",
+        "type": "uint256"
+      },
+      {
+        "internalType": "uint256",
+        "name": "_fixedTicketPrice",
+        "type": "uint256"
+      },
+      {
+        "internalType": "uint256",
+        "name": "_withdrawalFeePercentage",
+        "type": "uint256"
+      },
+      {
+        "internalType": "uint256",
+        "name": "_tag",
+        "type": "uint256"
+      },
+      {
         "internalType": "bytes32",
         "name": "_phrase1",
         "type": "bytes32"
@@ -93,6 +118,19 @@
         "internalType": "bytes32",
         "name": "_phrase5",
         "type": "bytes32"
+      }
+    ],
+    "name": "initializeWithFiveParameters",
+    "outputs": [],
+    "stateMutability": "nonpayable",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "bytes32",
+        "name": "_marketQuestion",
+        "type": "bytes32"
       },
       {
         "internalType": "uint256",
@@ -116,26 +154,8 @@
       },
       {
         "internalType": "uint256",
-        "name": "_defaultPosition",
-        "type": "uint256"
-      },
-      {
-        "internalType": "uint256",
         "name": "_tag",
         "type": "uint256"
-      }
-    ],
-    "name": "initializeWithFiveParameters",
-    "outputs": [],
-    "stateMutability": "nonpayable",
-    "type": "function"
-  },
-  {
-    "inputs": [
-      {
-        "internalType": "bytes32",
-        "name": "_marketQuestion",
-        "type": "bytes32"
       },
       {
         "internalType": "bytes32",
@@ -156,36 +176,6 @@
         "internalType": "bytes32",
         "name": "_phrase4",
         "type": "bytes32"
-      },
-      {
-        "internalType": "uint256",
-        "name": "_endOfPositioning",
-        "type": "uint256"
-      },
-      {
-        "internalType": "uint256",
-        "name": "_marketMaturityDate",
-        "type": "uint256"
-      },
-      {
-        "internalType": "uint256",
-        "name": "_fixedTicketPrice",
-        "type": "uint256"
-      },
-      {
-        "internalType": "uint256",
-        "name": "_withdrawalFeePercentage",
-        "type": "uint256"
-      },
-      {
-        "internalType": "uint256",
-        "name": "_defaultPosition",
-        "type": "uint256"
-      },
-      {
-        "internalType": "uint256",
-        "name": "_tag",
-        "type": "uint256"
       }
     ],
     "name": "initializeWithFourParameters",
@@ -201,21 +191,6 @@
         "type": "bytes32"
       },
       {
-        "internalType": "bytes32",
-        "name": "_phrase1",
-        "type": "bytes32"
-      },
-      {
-        "internalType": "bytes32",
-        "name": "_phrase2",
-        "type": "bytes32"
-      },
-      {
-        "internalType": "bytes32",
-        "name": "_phrase3",
-        "type": "bytes32"
-      },
-      {
         "internalType": "uint256",
         "name": "_endOfPositioning",
         "type": "uint256"
@@ -237,13 +212,23 @@
       },
       {
         "internalType": "uint256",
-        "name": "_defaultPosition",
+        "name": "_tag",
         "type": "uint256"
       },
       {
-        "internalType": "uint256",
-        "name": "_tag",
-        "type": "uint256"
+        "internalType": "bytes32",
+        "name": "_phrase1",
+        "type": "bytes32"
+      },
+      {
+        "internalType": "bytes32",
+        "name": "_phrase2",
+        "type": "bytes32"
+      },
+      {
+        "internalType": "bytes32",
+        "name": "_phrase3",
+        "type": "bytes32"
       }
     ],
     "name": "initializeWithThreeParameters",
@@ -259,16 +244,6 @@
         "type": "bytes32"
       },
       {
-        "internalType": "bytes32",
-        "name": "_phrase1",
-        "type": "bytes32"
-      },
-      {
-        "internalType": "bytes32",
-        "name": "_phrase2",
-        "type": "bytes32"
-      },
-      {
         "internalType": "uint256",
         "name": "_endOfPositioning",
         "type": "uint256"
@@ -290,13 +265,18 @@
       },
       {
         "internalType": "uint256",
-        "name": "_defaultPosition",
+        "name": "_tag",
         "type": "uint256"
       },
       {
-        "internalType": "uint256",
-        "name": "_tag",
-        "type": "uint256"
+        "internalType": "bytes32",
+        "name": "_phrase1",
+        "type": "bytes32"
+      },
+      {
+        "internalType": "bytes32",
+        "name": "_phrase2",
+        "type": "bytes32"
       }
     ],
     "name": "initializeWithTwoParameters",
