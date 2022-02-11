@@ -35,20 +35,20 @@ async function main() {
 	
 
 	
-	const ExoiticMarket = await ethers.getContractFactory('ExoticPositionalMarket');
-	ExoiticMarketAddress = getTargetAddress('ExoiticMarket', network);
-	console.log("ExoiticMarket Deployed on", ExoiticMarketAddress);
-    ExoiticMarketDeployed = await ExoiticMarket.attach(ExoiticMarketAddress);
+	const ExoticMarket = await ethers.getContractFactory('ExoticPositionalMarket');
+	const ExoticMarketAddress = getTargetAddress('ExoticMarket', network);
+	console.log("ExoticMarket Deployed on", ExoticMarketAddress);
+    const ExoticMarketDeployed = await ExoticMarket.attach(ExoticMarketAddress);
     
 
-    await ExoiticMarketDeployed.initializeWithThreeParameters(
+    await ExoticMarketDeployed.initializeWithThreeParameters(
         "Who will win the el clasico which will be played on 2022-02-22?",
         "2000",
         "50000",
         "300",
         "5",
         [0,1],
-        ExoiticMarketAddress,
+        ExoticMarketAddress,
         "Real Madrid",
         "FC Barcelona",
         "It will be a draw"
