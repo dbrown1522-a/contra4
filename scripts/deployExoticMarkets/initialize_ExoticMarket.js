@@ -43,8 +43,8 @@ async function main() {
 
     await ExoticMarketDeployed.initializeWithThreeParameters(
         "Who will win the el clasico which will be played on 2022-02-22?",
-        "2000",
-        "50000",
+        "10",
+        "50",
         "300",
         "5",
         [0,1],
