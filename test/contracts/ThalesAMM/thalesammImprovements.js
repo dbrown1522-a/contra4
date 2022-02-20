@@ -199,8 +199,8 @@ contract('ThalesAMM', accounts => {
 			sUSDSynth.address,
 			toUnit(1000),
 			deciMath.address,
-			toUnit(0.01),
-			toUnit(0.12),
+			toUnit(0.02),
+			toUnit(0.20),
 			hour * 2
 		);
 		await thalesAMM.setPositionalMarketManager(manager.address, { from: owner });
@@ -221,7 +221,7 @@ contract('ThalesAMM', accounts => {
 			let newMarket = await createMarket(
 				manager,
 				sETHKey,
-				toUnit(12000),
+				toUnit(10000),
 				now + day * 10,
 				toUnit(10),
 				creatorSigner
@@ -253,10 +253,10 @@ contract('ThalesAMM', accounts => {
 
 			console.log('buyPriceImpactMax decimal is:' + buyPriceImpactMax / 1e18);
 
-			let buyPriceImpactMid = await thalesAMM.midImpact(
+			let buyPriceImpactMid = await thalesAMM.buyPriceImpact(
 				newMarket.address,
 				Position.UP,
-				toUnit(availableToBuyFromAMM / 1e18)
+				toUnit(availableToBuyFromAMM / 2 / 1e18)
 			);
 			console.log('buyPriceImpactMid decimal is:' + buyPriceImpactMid / 1e18);
 
@@ -265,13 +265,13 @@ contract('ThalesAMM', accounts => {
 			let buyFromAmmQuote = await thalesAMM.buyFromAmmQuote(
 				newMarket.address,
 				Position.UP,
-				toUnit(availableToBuyFromAMM / 1e18)
+				toUnit(availableToBuyFromAMM / 1e18 - 1)
 			);
 			console.log('buyFromAmmQuote decimal is:' + buyFromAmmQuote / 1e18);
 			await thalesAMM.buyFromAMM(
 				newMarket.address,
 				Position.UP,
-				toUnit(availableToBuyFromAMM / 1e18),
+				toUnit(availableToBuyFromAMM / 1e18 - 1),
 				buyFromAmmQuote,
 				additionalSlippage,
 				{ from: minter }
@@ -282,6 +282,127 @@ contract('ThalesAMM', accounts => {
 
 			spentOnMarket = await thalesAMM.spentOnMarket(newMarket.address);
 			console.log('spentOnMarket pre buy decimal is:' + spentOnMarket / 1e18);
+
+			buyPriceImpactMin = await thalesAMM.buyPriceImpact(newMarket.address, Position.UP, toUnit(1));
+			console.log('buyPriceImpactMin decimal is:' + buyPriceImpactMin / 1e18);
+
+			buyPriceImpactMin = await thalesAMM.buyPriceImpact(
+				newMarket.address,
+				Position.DOWN,
+				toUnit(1)
+			);
+			console.log('buyPriceImpactMin down decimal is:' + buyPriceImpactMin / 1e18);
+			availableToBuyFromAMM = await thalesAMM.availableToBuyFromAMM(
+				newMarket.address,
+				Position.DOWN
+			);
+			console.log('availableToBuyFromAMM down decimal is:' + availableToBuyFromAMM / 1e18);
+
+			buyPriceImpactMin = await thalesAMM.buyPriceImpact(
+				newMarket.address,
+				Position.DOWN,
+				toUnit(1000)
+			);
+			console.log('buyPriceImpactMin down thousand decimal is:' + buyPriceImpactMin / 1e18);
+
+			buyPriceImpactMax = await thalesAMM.buyPriceImpact(
+				newMarket.address,
+				Position.DOWN,
+				toUnit(availableToBuyFromAMM / 1e18 - 1)
+			);
+			console.log(
+				'buyPriceImpactMax down availableToBuyFromAMM decimal is:' + buyPriceImpactMax / 1e18
+			);
+
+			let balancePosition = await thalesAMM.balancePosition(
+				newMarket.address,
+				Position.DOWN,
+				toUnit(availableToBuyFromAMM / 1e18)
+			);
+			console.log(
+				'balancePosition down availableToBuyFromAMM decimal is:' + balancePosition / 1e18
+			);
+
+			buyFromAmmQuote = await thalesAMM.buyFromAmmQuote(
+				newMarket.address,
+				Position.DOWN,
+				toUnit(availableToBuyFromAMM / 1e18 - 1)
+			);
+			console.log('buyFromAmmQuote decimal is:' + buyFromAmmQuote / 1e18);
+			await thalesAMM.buyFromAMM(
+				newMarket.address,
+				Position.DOWN,
+				toUnit(availableToBuyFromAMM / 1e18 - 1),
+				buyFromAmmQuote,
+				additionalSlippage,
+				{ from: minter }
+			);
+
+			spentOnMarket = await thalesAMM.spentOnMarket(newMarket.address);
+			console.log('spentOnMarket pre buy decimal is:' + spentOnMarket / 1e18);
+
+			availableToBuyFromAMM = await thalesAMM.availableToBuyFromAMM(
+				newMarket.address,
+				Position.DOWN
+			);
+			console.log('availableToBuyFromAMM down decimal is:' + availableToBuyFromAMM / 1e18);
+
+			buyPriceImpactMin = await thalesAMM.buyPriceImpact(
+				newMarket.address,
+				Position.DOWN,
+				toUnit(1)
+			);
+			console.log('buyPriceImpactMin down decimal is:' + buyPriceImpactMin / 1e18);
+
+			buyPriceImpactMax = await thalesAMM.buyPriceImpact(
+				newMarket.address,
+				Position.DOWN,
+				toUnit(availableToBuyFromAMM / 1e18 - 1)
+			);
+			console.log(
+				'buyPriceImpactMax down availableToBuyFromAMM decimal is:' + buyPriceImpactMax / 1e18
+			);
+
+			buyFromAmmQuote = await thalesAMM.buyFromAmmQuote(
+				newMarket.address,
+				Position.DOWN,
+				toUnit(availableToBuyFromAMM / 1e18 - 1)
+			);
+			console.log('buyFromAmmQuote decimal is:' + buyFromAmmQuote / 1e18);
+			await thalesAMM.buyFromAMM(
+				newMarket.address,
+				Position.DOWN,
+				toUnit(availableToBuyFromAMM / 1e18 - 1),
+				buyFromAmmQuote,
+				additionalSlippage,
+				{ from: minter }
+			);
+
+			spentOnMarket = await thalesAMM.spentOnMarket(newMarket.address);
+			console.log('spentOnMarket pre buy decimal is:' + spentOnMarket / 1e18);
+
+			availableToBuyFromAMM = await thalesAMM.availableToBuyFromAMM(
+				newMarket.address,
+				Position.DOWN
+			);
+			console.log('availableToBuyFromAMM down decimal is:' + availableToBuyFromAMM / 1e18);
+
+			buyPriceImpactMin = await thalesAMM.buyPriceImpact(
+				newMarket.address,
+				Position.DOWN,
+				toUnit(1)
+			);
+			console.log('buyPriceImpactMin down decimal is:' + buyPriceImpactMin / 1e18);
+
+			buyPriceImpactMax = await thalesAMM.buyPriceImpact(
+				newMarket.address,
+				Position.DOWN,
+				toUnit(availableToBuyFromAMM / 1e18 - 1)
+			);
+			console.log(
+				'buyPriceImpactMax down availableToBuyFromAMM decimal is:' + buyPriceImpactMax / 1e18
+			);
+
 		});
 	});
 });
