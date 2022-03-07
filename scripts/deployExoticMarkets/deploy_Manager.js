@@ -31,6 +31,7 @@ async function main() {
 	}
 	
     const ExoticMarketMastercopyAddress = getTargetAddress("ExoiticMarketMasterCopy", network);
+    const ThalesAddress = getTargetAddress("OpThales_L2", network);
     const ExoticMarketManager = await ethers.getContractFactory('ExoticPositionalMarketManager');
     let minimumPositioningDuration = 0;
     let minimumMarketMaturityDuration = 0;
@@ -40,8 +41,7 @@ async function main() {
     const ExoticMarketManagerDeployed = await upgrades.deployProxy(ExoticMarketManager, [
         owner.address,
 		minimumPositioningDuration,
-        minimumMarketMaturityDuration,
-        ExoticMarketMastercopyAddress
+		ThalesAddress
 	]);
 	await ExoticMarketManagerDeployed.deployed;
     
