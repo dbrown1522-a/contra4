@@ -31,7 +31,7 @@ async function main() {
 	
 
 	
-	const ExoticMarket = await ethers.getContractFactory('ExoticPositionalMarket');
+	const ExoticMarket = await ethers.getContractFactory('ExoticPositionalFixedMarket');
 	const ExoticMarketDeployed = await ExoticMarket.deploy();
     await ExoticMarketDeployed.deployed();
 	console.log("ExoticMarket Deployed on", ExoticMarketDeployed.address);
