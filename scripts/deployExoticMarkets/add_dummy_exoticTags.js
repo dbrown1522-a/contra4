@@ -37,14 +37,21 @@ async function main() {
 	console.log("Adding tags to Exotic tags");
 
 
-	let labels = ["Sport", "Crypto", "Politics", "Pop-culture", "Esports", "Finance", "Economics",
-	 			"Football", "Basketball", "Bitcoin", "Ethereum", "TradFi" 
-			];
+	let labels = [
+		"Sport",
+		"Crypto",
+		"Political-Elections",
+		"Pop-culture",
+		"Esports",
+		"Macro-Economics",
+		"Finance",
+		"Web3"
+	];
 	// "NCAA Men's Football", "NFL", "MLB", "NBA", "NCAA Men's Basketball", "NHL", "WNBA", "MLS",
 	// "EPL", "Ligue 1", "Bundesliga", "La Liga", "Serie A", "UEFA Champions League"
 	
-	let tagNumbers = ["1", "2", "3", "4", "5", "6", "7",
-						"101", "102", "201", "202", "601"
+	let tagNumbers = [
+						"1", "2", "3", "4", "5", "7", "6", "8"
 					]
 	// "9001", "9002", "9003", "9004", "9005", "9006", "9008", "9010",
 	// "9011", "9012", "9013", "9014", "9015", "9016"
