@@ -60,18 +60,18 @@ async function main() {
 	let thalesAMMAddress = getTargetAddress('ThalesAMM', network);
 	console.log('Found ThalesAMM at:' + thalesAMMAddress);
 
-	//        address _owner,
-	//         IThalesAMM _thalesAmm,
-	//         uint _rangedAmmFee,
-	//         uint _capPerMarket,
-	//         IERC20Upgradeable _sUSD
+	let safeBoxAddress = getTargetAddress('SafeBox', network);
+	console.log('Found safeBoxAddress at:' + safeBoxAddress);
+
 	const RangedAMM = await ethers.getContractFactory('RangedMarketsAMM');
 	let RangedAMM_deployed = await upgrades.deployProxy(RangedAMM, [
 		owner.address,
 		thalesAMMAddress,
-		w3utils.toWei('0.02'),
+		w3utils.toWei('0.01'),
 		w3utils.toWei('1000'),
 		ProxyERC20sUSDaddress,
+		safeBoxAddress,
+		w3utils.toWei('0.01'),
 	]);
 	await RangedAMM_deployed.deployed();
 
