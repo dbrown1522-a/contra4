@@ -42,8 +42,25 @@ async function main() {
 	const SportMarketFactory = await ethers.getContractFactory('SportPositionalMarketFactory');
     const SportMarketFactoryAddress = getTargetAddress("SportPositionalMarketFactory", network);;
     const SportMarketFactoryDeployed = await SportMarketFactory.attach(SportMarketFactoryAddress);
-
+	
+    const SportsAMMAddress = getTargetAddress("SportsAMM", network);;
     const SportsAMM = await ethers.getContractFactory('SportsAMM');
+
+	if (networkObj.chainId == 42) {
+		await upgrades.upgradeProxy(SportsAMMAddress, SportsAMM);
+		await delay(5000);
+
+		const SportsAMMImplementation = await getImplementationAddress(
+			ethers.provider,
+			SportsAMMAddress
+		);
+		console.log('SportsAMM upgraded');
+	
+		console.log('Implementation SportsAMM: ', SportsAMMImplementation);
+		setTargetAddress('SportsAMMImplementation', network, SportsAMMImplementation);
+	}
+	if (networkObj.chainId == 10) {
+	}
    
     const SportsAMMDeployed = await upgrades.deployProxy(SportsAMM, [
         owner.address,
