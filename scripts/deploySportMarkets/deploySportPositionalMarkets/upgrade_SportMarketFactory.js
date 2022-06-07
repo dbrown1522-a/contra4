@@ -35,10 +35,6 @@ async function main() {
 	}
 	
     const SportMarketFactory = await ethers.getContractFactory('SportPositionalMarketFactory');
-    const SportMarketManager = await ethers.getContractFactory('SportPositionalMarketManager');
-    const SportMarketManagerAddress = getTargetAddress("SportPositionalMarketManager", network);;
-    const SportMarketManagerDeployed = await SportMarketManager.attach(SportMarketManagerAddress);
-    
     const SportMarketFactoryAddress = getTargetAddress("SportPositionalMarketFactory", network);
 
     let implementation;

@@ -50,11 +50,13 @@ async function main() {
     console.log("SportPositionalMarketMastercopy Deployed on", SportPositionalMarketDeployed.address);
     setTargetAddress('SportPositionalMarketMastercopy', network, SportPositionalMarketDeployed.address);
 	
+    if(networkObj.chainId == 69 || networkObj.chainId == 42) {
+        await delay(5000);
+        await SportMarketFactoryDeployed.setPositionalMarketMastercopy(SportPositionalMarketDeployed.address, {from: owner.address});
+        console.log("SportPositionalMarketMastercopy set in Factory");
+    }
     // await delay(5000);
     // await SportMarketManagerDeployed.setPositionalMarketFactory(SportMarketFactoryDeployed.address, {from: owner.address});
-    await delay(5000);
-    await SportMarketFactoryDeployed.setPositionalMarketMastercopy(SportPositionalMarketDeployed.address, {from: owner.address});
-    console.log("SportPositionalMarketMastercopy set in Factory");
 
     await delay(5000);
     try {
