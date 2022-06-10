@@ -132,7 +132,7 @@ contract('ThalesAMM', accounts => {
 	let deciMath;
 	let rewardTokenAddress;
 	let ThalesAMM;
-	let thalesAMM;
+	let thalesAMM, curveSUSD;
 	let MockPriceFeedDeployed;
 
 	beforeEach(async () => {
@@ -181,7 +181,7 @@ contract('ThalesAMM', accounts => {
 		testDAI = await ERC20token.new();
 
 		let CurveSUSD = artifacts.require('MockCurveSUSD');
-		let curveSUSD = await CurveSUSD.new(
+		curveSUSD = await CurveSUSD.new(
 			sUSDSynth.address,
 			testUSDC.address,
 			testUSDT.address,
@@ -193,6 +193,7 @@ contract('ThalesAMM', accounts => {
 			testDAI.address,
 			testUSDC.address,
 			testUSDT.address,
+			true,
 			{ from: owner }
 		);
 
@@ -230,12 +231,6 @@ contract('ThalesAMM', accounts => {
 				Position.UP
 			);
 			console.log('availableToBuyFromAMM UP decimal is:' + availableToBuyFromAMM / 1e18);
-
-			let availableToBuyFromAMMDown = await thalesAMM.availableToBuyFromAMM(
-				newMarket.address,
-				Position.DOWN
-			);
-			console.log('availableToBuyFromAMM down decimal is:' + availableToBuyFromAMMDown / 1e18);
 
 			await sUSDSynth.approve(thalesAMM.address, sUSDQty, { from: minter });
 			let additionalSlippage = toUnit(0.01);
@@ -330,6 +325,28 @@ contract('ThalesAMM', accounts => {
 
 			let minterUps = await up.balanceOf(minter);
 			console.log('minterUps post buy:' + minterUps / 1e18);
+
+			await thalesAMM.setCurveSUSD(
+				curveSUSD.address,
+				testDAI.address,
+				testUSDC.address,
+				testUSDT.address,
+				false,
+				{ from: owner }
+			);
+
+			await expect(
+				thalesAMM.buyFromAMMWithDifferentCollateralAndReferrer(
+					newMarket.address,
+					Position.UP,
+					toUnit(availableToBuyFromAMM / 1e18 - 1),
+					buyFromAmmQuoteUSDCCollateral * 0.9,
+					additionalSlippage,
+					testUSDC.address,
+					ZERO_ADDRESS,
+					{ from: minter }
+				)
+			).to.be.revertedWith('unsupported collateral');
 		});
 	});
 });
