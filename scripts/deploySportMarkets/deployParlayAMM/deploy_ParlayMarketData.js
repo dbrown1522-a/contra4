@@ -44,44 +44,7 @@ async function main() {
 	const ParlayAMMAddress = getTargetAddress('ParlayAMM', network);
 	const ParlayAMMDeployed = await ParlayAMM.attach(ParlayAMMAddress);
 
-	const ParlayMarketDataAddress = getTargetAddress('ParlayMarketData', network);
-	const SportsAMMContract = getTargetAddress('SportsAMM', network);
-
-	await ParlayAMMDeployed.setAddresses(
-		SportsAMMContract,
-		owner.address,
-		owner.address,
-		owner.address,
-		ParlayMarketDataAddress,
-		{ from: owner.address }
-	);
-
-	// const ParlayMarketData = await ethers.getContractFactory('ParlayMarketData');
-
-	// const ParlayMarketDataDeployed = await upgrades.deployProxy(ParlayMarketData, [
-	// 	owner.address,
-	// 	ParlayAMMAddress
-	// ]);
-	// await ParlayMarketDataDeployed.deployed;
-
-	// console.log('ParlayMarketData Deployed on', ParlayMarketDataDeployed.address);
-	// setTargetAddress('ParlayMarketData', network, ParlayMarketDataDeployed.address);
-
-	// await delay(65000);
-	// const ParlayMarketDataImplementation = await getImplementationAddress(
-	// 	ethers.provider,
-	// 	ParlayMarketDataDeployed.address
-	// );
-
-	// console.log('Implementation ParlayMarketData: ', ParlayMarketDataImplementation);
-	// setTargetAddress(
-	// 	'ParlayMarketDataImplementation',
-	// 	network,
-	// 	ParlayMarketDataImplementation
-	// );
-
-	// await delay(5000);
-
+	// const ParlayMarketDataAddress = getTargetAddress('ParlayMarketData', network);
 	// const SportsAMMContract = getTargetAddress('SportsAMM', network);
 
 	// await ParlayAMMDeployed.setAddresses(
@@ -89,18 +52,54 @@ async function main() {
 	// 	owner.address,
 	// 	owner.address,
 	// 	owner.address,
-	// 	ParlayMarketDataDeployed.address,
-	// 	{ from: owner.address });
+	// 	ParlayMarketDataAddress,
+	// 	{ from: owner.address }
+	// );
 
-	// await delay(65000);
+	const ParlayMarketData = await ethers.getContractFactory('ParlayMarketData');
 
-	// try {
-	// 	await hre.run('verify:verify', {
-	// 		address: ParlayMarketDataImplementation,
-	// 	});
-	// } catch (e) {
-	// 	console.log(e);
-	// }
+	const ParlayMarketDataDeployed = await upgrades.deployProxy(ParlayMarketData, [
+		owner.address,
+		ParlayAMMAddress,
+	]);
+	await ParlayMarketDataDeployed.deployed;
+	await delay(10000);
+
+	console.log('ParlayMarketData Deployed on', ParlayMarketDataDeployed.address);
+	setTargetAddress('ParlayMarketData', network, ParlayMarketDataDeployed.address);
+
+	await delay(65000);
+	const ParlayMarketDataImplementation = await getImplementationAddress(
+		ethers.provider,
+		ParlayMarketDataDeployed.address
+	);
+
+	await delay(5000);
+	console.log('Implementation ParlayMarketData: ', ParlayMarketDataImplementation);
+	setTargetAddress('ParlayMarketDataImplementation', network, ParlayMarketDataImplementation);
+
+	await delay(5000);
+
+	const SportsAMMContract = getTargetAddress('SportsAMM', network);
+
+	await ParlayAMMDeployed.setAddresses(
+		SportsAMMContract,
+		owner.address,
+		owner.address,
+		owner.address,
+		ParlayMarketDataDeployed.address,
+		{ from: owner.address }
+	);
+
+	await delay(65000);
+
+	try {
+		await hre.run('verify:verify', {
+			address: ParlayMarketDataImplementation,
+		});
+	} catch (e) {
+		console.log(e);
+	}
 }
 
 main()
