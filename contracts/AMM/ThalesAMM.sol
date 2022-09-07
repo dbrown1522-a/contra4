@@ -20,7 +20,7 @@ import "../interfaces/IReferrals.sol";
 import "../interfaces/ICurveSUSD.sol";
 import "./DeciMath.sol";
 
-/// @title An AMM using BlackScholed odds algorithm to provide liqudidity for traders of UP or DOWN positions
+/// @title An AMM using BlackScholes odds algorithm to provide liqudidity for traders of UP or DOWN positions
 /// @author Danijel
 contract ThalesAMM is ProxyOwned, ProxyPausable, ProxyReentrancyGuard, Initializable {
     using SafeMath for uint;
@@ -132,7 +132,8 @@ contract ThalesAMM is ProxyOwned, ProxyPausable, ProxyReentrancyGuard, Initializ
     /// @param position UP or DOWN
     /// @param amount number of positions to buy with 18 decimals
     /// @param collateral USDT, USDC or DAI address
-    /// @return a quote in collateral on how much the trader would need to pay to buy the amount of UP or DOWN positions
+    /// @return collateralQuote a quote in collateral on how much the trader would need to pay to buy the amount of UP or DOWN positions
+    /// @return sUSDToPay a quote in sUSD on how much the trader would need to pay to buy the amount of UP or DOWN positions
     function buyFromAmmQuoteWithDifferentCollateral(
         address market,
         Position position,
@@ -140,31 +141,30 @@ contract ThalesAMM is ProxyOwned, ProxyPausable, ProxyReentrancyGuard, Initializ
         address collateral
     ) public view returns (uint collateralQuote, uint sUSDToPay) {
         int128 curveIndex = _mapCollateralToCurveIndex(collateral);
-        if (curveIndex == 0 || !curveOnrampEnabled) {
-            return (0, 0);
+        if (curveIndex > 0 && curveOnrampEnabled) {
+            sUSDToPay = buyFromAmmQuote(market, position, amount);
+            //cant get a quote on how much collateral is needed from curve for sUSD,
+            //so rather get how much of collateral you get for the sUSD quote and add 0.2% to that
+            collateralQuote = curveSUSD.get_dy_underlying(0, curveIndex, sUSDToPay).mul(ONE.add(ONE_PERCENT.div(5))).div(
+                ONE
+            );
         }
-
-        sUSDToPay = buyFromAmmQuote(market, position, amount);
-        //cant get a quote on how much collateral is needed from curve for sUSD,
-        //so rather get how much of collateral you get for the sUSD quote and add 0.2% to that
-        collateralQuote = curveSUSD.get_dy_underlying(0, curveIndex, sUSDToPay).mul(ONE.add(ONE_PERCENT.div(5))).div(ONE);
     }
 
     /// @notice get the skew impact applied to that side of the market on buy
     /// @param market a Positional Market known to Market Manager
     /// @param position UP or DOWN
     /// @param amount number of positions to buy with 18 decimals
-    /// @return the skew impact applied to that side of the market
+    /// @return _available the skew impact applied to that side of the market
     function buyPriceImpact(
         address market,
         Position position,
         uint amount
-    ) public view returns (uint) {
+    ) public view returns (uint _available) {
         uint _availableToBuyFromAMM = availableToBuyFromAMM(market, position);
-        return
-            (amount == 0 || amount > _availableToBuyFromAMM)
-                ? 0
-                : _buyPriceImpact(market, position, amount, _availableToBuyFromAMM);
+        if (amount > 0 && amount <= _availableToBuyFromAMM) {
+            _available = _buyPriceImpact(market, position, amount, _availableToBuyFromAMM);
+        }
     }
 
     /// @notice get how many positions of a certain type (UP or DOWN) can be sold for the given positional market
@@ -204,7 +204,7 @@ contract ThalesAMM is ProxyOwned, ProxyPausable, ProxyReentrancyGuard, Initializ
         uint amount
     ) public view returns (uint _impact) {
         uint _available = availableToSellToAMM(market, position);
-        if (!(amount > _available)) {
+        if (amount <= _available) {
             _impact = _sellPriceImpact(market, position, amount, _available);
         }
     }
@@ -277,6 +277,37 @@ contract ThalesAMM is ProxyOwned, ProxyPausable, ProxyReentrancyGuard, Initializ
         }
     }
 
+    function calculateOddsGas(
+        uint _price,
+        uint strike,
+        uint timeLeftInDays,
+        uint volatility
+    ) public returns (uint) {
+        uint vt = volatility.div(100).mul(sqrt(timeLeftInDays.div(365))).div(1e9);
+        bool direction = strike >= _price;
+        uint lnBase = strike >= _price ? strike.mul(ONE).div(_price) : _price.mul(ONE).div(strike);
+        //        uint d1 = ONE;
+        uint d1 = deciMath.ln(lnBase, 99).mul(ONE).div(vt);
+        uint y = ONE.mul(ONE).div(ONE.add(d1.mul(2316419).div(1e7)));
+        uint d2 = d1.mul(d1).div(2).div(ONE);
+        //        uint z = ONE;
+        uint z = _expneg(d2).mul(3989423).div(1e7);
+
+        uint y5 = powerInt(y, 5).mul(1330274).div(1e6);
+        uint y4 = powerInt(y, 4).mul(1821256).div(1e6);
+        uint y3 = powerInt(y, 3).mul(1781478).div(1e6);
+        uint y2 = powerInt(y, 2).mul(356538).div(1e6);
+        uint y1 = y.mul(3193815).div(1e7);
+        uint x1 = y5.add(y3).add(y1).sub(y4).sub(y2);
+        uint x = ONE.sub(z.mul(x1).div(ONE));
+        uint result = ONE.mul(1e2).sub(x.mul(1e2));
+        if (direction) {
+            return result;
+        } else {
+            return ONE.mul(1e2).sub(result);
+        }
+    }
+
     /// @notice check if market is supported by the AMM
     /// @param market positional market known to manager
     /// @return is market supported by the AMM
@@ -331,11 +362,11 @@ contract ThalesAMM is ProxyOwned, ProxyPausable, ProxyReentrancyGuard, Initializ
         uint expectedPayout,
         uint additionalSlippage,
         address _referrer
-    ) public nonReentrant notPaused {
+    ) public nonReentrant notPaused returns (uint) {
         if (_referrer != address(0)) {
             IReferrals(referrals).setReferrer(_referrer, msg.sender);
         }
-        _buyFromAMM(market, position, amount, expectedPayout, additionalSlippage, true, 0);
+        return _buyFromAMM(market, position, amount, expectedPayout, additionalSlippage, true, 0);
     }
 
     /// @notice buy positions of the defined type of a given market from the AMM with USDC, USDT or DAI
@@ -354,7 +385,7 @@ contract ThalesAMM is ProxyOwned, ProxyPausable, ProxyReentrancyGuard, Initializ
         uint additionalSlippage,
         address collateral,
         address _referrer
-    ) public nonReentrant notPaused {
+    ) public nonReentrant notPaused returns (uint) {
         if (_referrer != address(0)) {
             IReferrals(referrals).setReferrer(_referrer, msg.sender);
         }
@@ -384,7 +415,7 @@ contract ThalesAMM is ProxyOwned, ProxyPausable, ProxyReentrancyGuard, Initializ
         collateralToken.safeTransferFrom(msg.sender, address(this), collateralQuote);
         curveSUSD.exchange_underlying(curveIndex, 0, collateralQuote, susdQuote);
 
-        _buyFromAMM(market, position, amount, susdQuote, additionalSlippage, false, susdQuote);
+        return _buyFromAMM(market, position, amount, susdQuote, additionalSlippage, false, susdQuote);
     }
 
     /// @notice buy positions of the defined type of a given market from the AMM
@@ -399,8 +430,8 @@ contract ThalesAMM is ProxyOwned, ProxyPausable, ProxyReentrancyGuard, Initializ
         uint amount,
         uint expectedPayout,
         uint additionalSlippage
-    ) public nonReentrant notPaused {
-        _buyFromAMM(market, position, amount, expectedPayout, additionalSlippage, true, 0);
+    ) public nonReentrant notPaused returns (uint) {
+        return _buyFromAMM(market, position, amount, expectedPayout, additionalSlippage, true, 0);
     }
 
     /// @notice sell positions of the defined type of a given market to the AMM
@@ -415,7 +446,7 @@ contract ThalesAMM is ProxyOwned, ProxyPausable, ProxyReentrancyGuard, Initializ
         uint amount,
         uint expectedPayout,
         uint additionalSlippage
-    ) public nonReentrant notPaused {
+    ) public nonReentrant notPaused returns (uint) {
         require(isMarketInAMMTrading(market), "Market is not in Trading phase");
 
         uint basePrice = price(market, position);
@@ -448,6 +479,7 @@ contract ThalesAMM is ProxyOwned, ProxyPausable, ProxyReentrancyGuard, Initializ
         _updateSpentOnMarketOnSell(market, pricePaid, sUSDFromBurning, msg.sender);
 
         emit SoldToAMM(msg.sender, market, position, amount, pricePaid, address(sUSD), address(target));
+        return pricePaid;
     }
 
     /// @notice Exercise positions on a certain matured market to retrieve sUSD
@@ -571,7 +603,7 @@ contract ThalesAMM is ProxyOwned, ProxyPausable, ProxyReentrancyGuard, Initializ
         uint additionalSlippage,
         bool sendSUSD,
         uint sUSDPaid
-    ) internal {
+    ) internal returns (uint) {
         require(isMarketInAMMTrading(market), "Market is not in Trading phase");
 
         uint basePrice = price(market, position);
@@ -605,6 +637,7 @@ contract ThalesAMM is ProxyOwned, ProxyPausable, ProxyReentrancyGuard, Initializ
         _updateSpentOnMarketOnBuy(market, sUSDPaid, msg.sender);
 
         emit BoughtFromAmm(msg.sender, market, position, amount, sUSDPaid, address(sUSD), address(target));
+        return sUSDPaid;
     }
 
     function _updateSpentOnMarketOnSell(
