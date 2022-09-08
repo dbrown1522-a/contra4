@@ -29,12 +29,12 @@ async function main() {
 	}
 
 	// We get the contract to deploy
-	let ApexConsumer = await ethers.getContractFactory('ApexConsumer');
+	let ApexConsumer = await ethers.getContractFactory('ApexConsumerOld');
 	const apexConsumerContractDeployed = await ApexConsumer.deploy();
 	await apexConsumerContractDeployed.deployed();
 
 	console.log('apexConsumerContractDeployed deployed to:', apexConsumerContractDeployed.address);
-	setTargetAddress('ApexConsumer', network, apexConsumerContractDeployed.address);
+	setTargetAddress('ApexConsumerOld', network, apexConsumerContractDeployed.address);
 
 	await hre.run('verify:verify', {
 		address: apexConsumerContractDeployed.address,
@@ -43,7 +43,7 @@ async function main() {
 
 main()
 	.then(() => process.exit(0))
-	.catch((error) => {
+	.catch(error => {
 		console.error(error);
 		process.exit(1);
 	});
