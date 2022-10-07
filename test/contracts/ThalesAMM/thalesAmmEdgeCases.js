@@ -20,7 +20,7 @@ const ZERO_ADDRESS = '0x' + '0'.repeat(40);
 
 const MockAggregator = artifacts.require('MockAggregatorV2V3');
 
-contract('ThalesAMM', accounts => {
+contract('ThalesAMM', (accounts) => {
 	const [initialCreator, managerOwner, minter, dummy, exersicer, secondCreator, safeBox] = accounts;
 	const [first, owner, second, third, fourth] = accounts;
 	let creatorSigner, ownerSigner;
@@ -41,7 +41,7 @@ contract('ThalesAMM', accounts => {
 			.createMarket(oracleKey, strikePrice.toString(), maturity, initialMint.toString());
 		let receipt = await tx.wait();
 		const marketEvent = receipt.events.find(
-			event => event['event'] && event['event'] === 'MarketCreated'
+			(event) => event['event'] && event['event'] === 'MarketCreated'
 		);
 		return PositionalMarket.at(marketEvent.args.market);
 	};
@@ -124,7 +124,7 @@ contract('ThalesAMM', accounts => {
 	let deciMath;
 	let rewardTokenAddress;
 	let ThalesAMM;
-	let thalesAMM;
+	let thalesAMM, thalesAMMUtils;
 	let MockPriceFeedDeployed;
 
 	beforeEach(async () => {
@@ -165,6 +165,11 @@ contract('ThalesAMM', accounts => {
 		await thalesAMM.setMinMaxSupportedPriceAndCap(toUnit(0.05), toUnit(0.95), toUnit(1000), {
 			from: owner,
 		});
+		let ThalesAMMUtils = artifacts.require('ThalesAMMUtils');
+		thalesAMMUtils = await ThalesAMMUtils.new();
+		await thalesAMM.setAmmUtils(thalesAMMUtils.address, {
+			from: owner,
+		});
 		sUSDSynth.issue(thalesAMM.address, sUSDQtyAmm);
 		await factory.connect(ownerSigner).setThalesAMM(thalesAMM.address);
 	});
@@ -188,7 +193,7 @@ contract('ThalesAMM', accounts => {
 
 			let calculatedOdds = calculateOdds(3950, 4000, 0.25, 120);
 			console.log('calculatedOdds is:' + calculatedOdds);
-			let calculatedOddsContract = await thalesAMM.calculateOdds(
+			let calculatedOddsContract = await thalesAMMUtils.calculateOdds(
 				toUnit(3950),
 				toUnit(4000),
 				toUnit(0.25),
@@ -236,7 +241,7 @@ contract('ThalesAMM', accounts => {
 
 		let calculatedOdds = calculateOdds(3950, 3900, 0.25, 120);
 		console.log('calculatedOdds is:' + calculatedOdds);
-		let calculatedOddsContract = await thalesAMM.calculateOdds(
+		let calculatedOddsContract = await thalesAMMUtils.calculateOdds(
 			toUnit(3950),
 			toUnit(3900),
 			toUnit(0.25),
