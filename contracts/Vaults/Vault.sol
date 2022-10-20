@@ -23,7 +23,7 @@ contract Vault is BaseVault {
 
     uint public priceLowerLimit;
     uint public priceUpperLimit;
-    uint public skewImpactLimit;
+    int public skewImpactLimit;
 
     /* ========== CONSTRUCTOR ========== */
 
@@ -34,12 +34,14 @@ contract Vault is BaseVault {
         uint _roundLength,
         uint _priceLowerLimit,
         uint _priceUpperLimit,
-        uint _skewImpactLimit,
+        int _skewImpactLimit,
         uint _allocationLimitBTC,
         uint _allocationLimitETH,
-        uint _allocationLimitOtherAssets
+        uint _allocationLimitOtherAssets,
+        uint _maxAllowedDeposit,
+        uint _utilizationRate
     ) external initializer {
-        __BaseVault_init(_owner, _thalesAmm, _sUSD, _roundLength);
+        __BaseVault_init(_owner, _thalesAmm, _sUSD, _roundLength, _maxAllowedDeposit, _utilizationRate);
         priceLowerLimit = _priceLowerLimit;
         priceUpperLimit = _priceUpperLimit;
         skewImpactLimit = _skewImpactLimit;
@@ -61,8 +63,8 @@ contract Vault is BaseVault {
 
         uint priceUp = thalesAMM.price(address(market), IThalesAMM.Position.Up);
         uint priceDown = thalesAMM.price(address(market), IThalesAMM.Position.Down);
-        uint priceUpImpact = thalesAMM.buyPriceImpact(address(market), IThalesAMM.Position.Up, amount);
-        uint priceDownImpact = thalesAMM.buyPriceImpact(address(market), IThalesAMM.Position.Down, amount);
+        int priceUpImpact = thalesAMM.buyPriceImpact(address(market), IThalesAMM.Position.Up, amount);
+        int priceDownImpact = thalesAMM.buyPriceImpact(address(market), IThalesAMM.Position.Down, amount);
 
         if (priceUp >= priceLowerLimit && priceUp <= priceUpperLimit && priceUpImpact < skewImpactLimit) {
             _buyFromAmm(market, _getAsset(key), IThalesAMM.Position.Up, amount);
@@ -106,7 +108,7 @@ contract Vault is BaseVault {
 
     /// @notice Set skew impact limit for AMM
     /// @param _skewImpactLimit limit in percents
-    function setSkewImpactLimit(uint _skewImpactLimit) external onlyOwner {
+    function setSkewImpactLimit(int _skewImpactLimit) external onlyOwner {
         skewImpactLimit = _skewImpactLimit;
         emit SetSkewImpactLimit(_skewImpactLimit);
     }
@@ -124,8 +126,14 @@ contract Vault is BaseVault {
         IThalesAMM.Position position,
         uint amount
     ) internal {
+        if (isTradingMarketInARound[round][market]) {
+            require(
+                tradingMarketPositionPerRound[round][market] == position,
+                "Cannot trade different options on the same market"
+            );
+        }
         uint quote = thalesAMM.buyFromAmmQuote(market, position, amount);
-        uint allocationAsset = (allocationPerRound[round] * allocationLimits[asset]) / HUNDRED;
+        uint allocationAsset = (_tradingAllocation() * allocationLimits[asset]) / HUNDRED;
         require(
             (quote + allocationSpentPerRound[round][asset]) < allocationAsset,
             "Amount exceeds available allocation for asset"
@@ -140,6 +148,7 @@ contract Vault is BaseVault {
         uint totalAmountSpent = balanceBeforeTrade - balanceAfterTrade;
 
         allocationSpentPerRound[round][asset] += totalAmountSpent;
+        tradingMarketPositionPerRound[round][market] = position;
 
         emit TradeExecuted(market, position, asset, amount, totalAmountSpent);
     }
@@ -172,7 +181,7 @@ contract Vault is BaseVault {
     /// @param asset asset to fetch available allocation for
     /// @return uint
     function getAvailableAllocationPerAsset(uint _round, Asset asset) external view returns (uint) {
-        uint allocationAsset = (allocationPerRound[round] * allocationLimits[asset]) / HUNDRED;
+        uint allocationAsset = (_tradingAllocation() * allocationLimits[asset]) / HUNDRED;
 
         return allocationAsset - allocationSpentPerRound[_round][asset];
     }
@@ -181,6 +190,6 @@ contract Vault is BaseVault {
 
     event SetAllocationLimits(uint allocationETH, uint allocationBTC, uint allocationOtherAssets);
     event SetPriceLimits(uint priceLowerLimit, uint priceUpperLimit);
-    event SetSkewImpactLimit(uint skewImpact);
+    event SetSkewImpactLimit(int skewImpact);
     event TradeExecuted(address market, IThalesAMM.Position position, Asset asset, uint amount, uint quote);
 }
