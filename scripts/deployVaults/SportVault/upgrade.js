@@ -7,6 +7,8 @@ async function main() {
 	let networkObj = await ethers.provider.getNetwork();
 	let network = networkObj.name;
 
+	let proxySUSD;
+
 	if (network === 'unknown') {
 		network = 'localhost';
 	}
@@ -22,6 +24,7 @@ async function main() {
 	if (networkObj.chainId == 10) {
 		networkObj.name = 'optimisticEthereum';
 		network = 'optimisticEthereum';
+		proxySUSD = getTargetAddress('ProxysUSD', network);
 	}
 
 	if (networkObj.chainId == 80001) {
@@ -34,16 +37,22 @@ async function main() {
 		network = 'polygon';
 	}
 
+	if (networkObj.chainId == 420) {
+		networkObj.name = 'optimisticGoerli';
+		network = 'optimisticGoerli';
+		proxySUSD = getTargetAddress('ExoticUSD', network);
+	}
+
 	console.log('Account is: ' + owner.address);
 	console.log('Network:' + network);
 
-	const vaultAddress = getTargetAddress('Vault', network);
+	const vaultAddress = getTargetAddress('SportVault', network);
 	console.log('Found Vault at:', vaultAddress);
 
-	const Vault = await ethers.getContractFactory('Vault');
+	const Vault = await ethers.getContractFactory('SportVault');
 	const implementation = await upgrades.prepareUpgrade(vaultAddress, Vault);
 
-	if (networkObj.chainId == 69) {
+	if (networkObj.chainId == 420) {
 		await upgrades.upgradeProxy(vaultAddress, Vault);
 		console.log('Vault upgraded');
 	}
