@@ -92,6 +92,8 @@ contract SportVault is Initializable, ProxyOwned, PausableUpgradeable, ProxyReen
     /// @return The address of the Staking contract
     IStakingThales public stakingThales;
 
+    mapping(uint => uint) public allocationSpentInARound;
+
     /* ========== CONSTRUCTOR ========== */
 
     function __BaseSportVault_init(
@@ -176,6 +178,9 @@ contract SportVault is Initializable, ProxyOwned, PausableUpgradeable, ProxyReen
                     balancesPerRound[round + 1][user] = balancesPerRound[round + 1][user] + balanceAfterCurRound;
                     userInRound[round + 1][user] = true;
                     usersPerRound[round + 1].push(user);
+                    if (address(stakingThales) != address(0)) {
+                        stakingThales.updateVolume(user, balanceAfterCurRound);
+                    }
                 } else {
                     balancesPerRound[round + 1][user] = 0;
                     sUSD.safeTransfer(user, balanceAfterCurRound);
@@ -226,6 +231,10 @@ contract SportVault is Initializable, ProxyOwned, PausableUpgradeable, ProxyReen
 
         allocationPerRound[nextRound] += amount;
         capPerRound[nextRound] += amount;
+
+        if (address(stakingThales) != address(0)) {
+            stakingThales.updateVolume(msg.sender, amount);
+        }
 
         emit Deposited(msg.sender, amount);
     }
@@ -390,6 +399,8 @@ contract SportVault is Initializable, ProxyOwned, PausableUpgradeable, ProxyReen
             );
         }
         uint quote = sportsAMM.buyFromAmmQuote(market, position, amount);
+        require(quote < (tradingAllocation() - allocationSpentInARound[round]), "Amount exceeds available allocation");
+
         uint allocationAsset = (tradingAllocation() * allocationLimitsPerMarketPerRound) / HUNDRED;
         require(
             (quote + allocationSpentPerRound[round][market]) < allocationAsset,
@@ -402,6 +413,7 @@ contract SportVault is Initializable, ProxyOwned, PausableUpgradeable, ProxyReen
 
         uint balanceAfterTrade = sUSD.balanceOf(address(this));
 
+        allocationSpentInARound[round] += quote;
         allocationSpentPerRound[round][market] += quote;
         tradingMarketPositionPerRound[round][market] = position;
 
@@ -436,8 +448,12 @@ contract SportVault is Initializable, ProxyOwned, PausableUpgradeable, ProxyReen
     /// @return uint
     function getAvailableAllocationForMarket(address market) external view returns (uint) {
         uint allocationMarket = (tradingAllocation() * allocationLimitsPerMarketPerRound) / HUNDRED;
+        uint remainingAvailable = allocationMarket - allocationSpentPerRound[round][market];
 
-        return allocationMarket - allocationSpentPerRound[round][market];
+        return
+            remainingAvailable < (tradingAllocation() - allocationSpentInARound[round])
+                ? remainingAvailable
+                : (tradingAllocation() - allocationSpentInARound[round]);
     }
 
     /// @notice Return user balance in a round
