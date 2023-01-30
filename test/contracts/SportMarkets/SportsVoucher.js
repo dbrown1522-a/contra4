@@ -432,6 +432,7 @@ contract('SportsVauchers', (accounts) => {
 			await voucher.setSportsAMM(SportsAMM.address);
 			await voucher.setPause(false);
 			await voucher.setTokenUris('', '', '', '', '', '', '', '');
+			await voucher.setMultiplier(toUnit(1));
 
 			position = artifacts.require('SportPosition');
 		});
