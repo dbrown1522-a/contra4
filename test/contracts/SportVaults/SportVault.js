@@ -238,6 +238,7 @@ contract('SportsAMM', (accounts) => {
 			toUnit('100'),
 			toUnit('0.01'),
 			toUnit('0.005'),
+			toUnit('500'),
 			{ from: owner }
 		);
 
