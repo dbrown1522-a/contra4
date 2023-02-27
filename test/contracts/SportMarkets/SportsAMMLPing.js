@@ -463,7 +463,7 @@ contract('SportsAMM', (accounts) => {
 		await SportsAMM.setCapPerSport(tagID_4, toUnit('50000'), { from: owner });
 	});
 
-	describe('Test SportsAMM', () => {
+	describe('Test SportsAMM LPing', () => {
 		let deployedMarket;
 		let answer;
 		beforeEach(async () => {
@@ -621,11 +621,6 @@ contract('SportsAMM', (accounts) => {
 
 			let roundPool = await SportAMMLiquidityPool.roundPools(2);
 			console.log('round pool is ' + roundPool);
-
-			await SportAMMLiquidityPool.getOrCreateMarketPool(deployedMarket.address);
-
-			roundPool = await SportAMMLiquidityPool.roundPools(2);
-			console.log('round pool after is ' + roundPool);
 
 			let balanceDefaultLiquidityProviderBefore = await Thales.balanceOf(defaultLiquidityProvider);
 			console.log(
