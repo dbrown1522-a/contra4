@@ -352,29 +352,109 @@ contract('TheRundownConsumer', (accounts) => {
 		gamesResolvedFootball = [game_1_football_resolve, game_2_football_resolve];
 
 		oddsid = '0x6135363061373861363135353239363137366237393232353866616336613532';
+		/**
+		 * gameOdds = {
+			gameId: "0x6135363061373861363135353239363137366237393232353866616336613532",
+			homeOdds: "0",
+			awayOdds: "0",
+			drawOdds: "0",
+			spreadHome: "0",
+			spreadHomeOdds: "0",
+			spreadAway: "0",
+			spreadAwayOdds: "0",
+			totalOver: "0",
+			totalOverOdds: "0",
+			totalUnder: "0",
+			totalUnderOdds: "0"
+    		}
+		 */
 		oddsResult =
 			'0x61353630613738613631353532393631373662373932323538666163366135320000000000000000000000000000000000000000000000000000000000009c40ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffcf2c0000000000000000000000000000000000000000000000000000000000006a4000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000';
 		oddsResultArray = [oddsResult];
 		reqIdOdds = '0x5bf0ea636f9515e1e1060e5a21e11ef8a628fa99b1effb8aa18624b02c6f36de';
 
 		oddsid_1 = '0x3163626162623163303138373465363263313661316462333164363164353333';
+		/**
+		 * gameOdds = {
+			gameId: "0x3163626162623163303138373465363263313661316462333164363164353333",
+			homeOdds: "0",
+			awayOdds: "0",
+			drawOdds: "0",
+			spreadHome: "0",
+			spreadHomeOdds: "0",
+			spreadAway: "0",
+			spreadAwayOdds: "0",
+			totalOver: "0",
+			totalOverOdds: "0",
+			totalUnder: "0",
+			totalUnderOdds: "0"
+    		}
+		 */
 		oddsResult_1 =
 			'0x31636261626231633031383734653632633136613164623331643631643533330000000000000000000000000000000000000000000000000000000000009c40ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffcf2c0000000000000000000000000000000000000000000000000000000000006a4000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000';
 		oddsResultArray_1 = [oddsResult_1];
 		reqIdOdds_1 = '0x5bf0ea636f9515e1e1060e5a21e11ef8a628fa99b1effb8aa18624b02c6f36de';
 
 		oddsid_2 = '0x6536306366613738303834366166363839373862343935373965356366333936';
+		/**
+		 * gameOdds = {
+			gameId: "0x6536306366613738303834366166363839373862343935373965356366333936",
+			homeOdds: "10300",
+			awayOdds: "-11300",
+			drawOdds: "0",
+			spreadHome: "0",
+			spreadHomeOdds: "0",
+			spreadAway: "0",
+			spreadAwayOdds: "0",
+			totalOver: "0",
+			totalOverOdds: "0",
+			totalUnder: "0",
+			totalUnderOdds: "0"
+    		}
+		 */
 		oddsResult_2 =
 			'0x6536306366613738303834366166363839373862343935373965356366333936000000000000000000000000000000000000000000000000000000000000283cffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffd3dc000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000';
 		oddsResultArray_2 = [oddsResult_2];
 		reqIdOdds_2 = '0x5bf0ea636f9515e1e1060e5a21e11ef8a628fa99b1effb8aa18624b02c6f36de';
 
 		oddsid_total = '0x6536306366613738303834366166363839373862343935373965356366333936';
+		/**
+		 * gameOdds = {
+			gameId: "0x6536306366613738303834366166363839373862343935373965356366333936",
+			homeOdds: "10300",
+			awayOdds: "-11300",
+			drawOdds: "0",
+			spreadHome: "0",
+			spreadHomeOdds: "0",
+			spreadAway: "0",
+			spreadAwayOdds: "0",
+			totalOver: "200",
+			totalOverOdds: "10300",
+			totalUnder: "200",
+			totalUnderOdds: "-11300"
+    		}
+		 */
 		oddsResult_total =
 			'0x6536306366613738303834366166363839373862343935373965356366333936000000000000000000000000000000000000000000000000000000000000283cffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffd3dc0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000c8ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffd50800000000000000000000000000000000000000000000000000000000000000c8ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffd508';
 		oddsResultArray_total = [oddsResult_total];
 		reqIdOdds_total = '0x5bf0ea636f9515e1e1060e5a21e11ef8a628fa99b1effb8aa18624b02c6f36ed';
 
+		/**
+		 * gameOdds = {
+			gameId: "0x6536306366613738303834366166363839373862343935373965356366333936",
+			homeOdds: "10300",
+			awayOdds: "-11300",
+			drawOdds: "0",
+			spreadHome: "450",
+			spreadHomeOdds: "10300",
+			spreadAway: "-450",
+			spreadAwayOdds: "-11300",
+			totalOver: "0",
+			totalOverOdds: "0",
+			totalUnder: "0",
+			totalUnderOdds: "0"
+    		}
+		 */
 		oddsid_spread = '0x6536306366613738303834366166363839373862343935373965356366333936';
 		oddsResult_spread =
 			'0x6536306366613738303834366166363839373862343935373965356366333936000000000000000000000000000000000000000000000000000000000000283cffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffd3dc000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001c2ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffd508fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffe3e0000000000000000000000000000000000000000000000000000000000002af80000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000';
@@ -382,12 +462,44 @@ contract('TheRundownConsumer', (accounts) => {
 		reqIdOdds_spread = '0x5bf0ea636f9515e1e1060e5a21e11ef8a628fa99b1effb8aa18624b02c6f36ed';
 
 		oddsid_spread_update = '0x6536306366613738303834366166363839373862343935373965356366333936';
+		/**
+		 * gameOdds = {
+			gameId: "0x6536306366613738303834366166363839373862343935373965356366333936",
+			homeOdds: "10300",
+			awayOdds: "-11300",
+			drawOdds: "0",
+			spreadHome: "450",
+			spreadHomeOdds: "-12000",
+			spreadAway: "-450",
+			spreadAwayOdds: "12000",
+			totalOver: "0",
+			totalOverOdds: "0",
+			totalUnder: "0",
+			totalUnderOdds: "0"
+    		}
+		 */
 		oddsResult_spread_update =
 			'0x6536306366613738303834366166363839373862343935373965356366333936000000000000000000000000000000000000000000000000000000000000283cffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffd3dc000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001c2ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffd120fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffe3e0000000000000000000000000000000000000000000000000000000000002ee00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000';
 		oddsResultArray_spread_update = [oddsResult_spread_update];
 		reqIdOdds_spread_update = '0x5bf0ea636f9515e1e1060e5a21e11ef8a628fa99b1effb8aa18624b02c6f36ed';
 
 		oddsid_total_update = '0x6536306366613738303834366166363839373862343935373965356366333936';
+		/**
+		 * gameOdds = {
+			gameId: "0x6536306366613738303834366166363839373862343935373965356366333936",
+			homeOdds: "10300",
+			awayOdds: "-11300",
+			drawOdds: "0",
+			spreadHome: "0",
+			spreadHomeOdds: "0",
+			spreadAway: "",
+			spreadAwayOdds: "0",
+			totalOver: "200",
+			totalOverOdds: "-12000",
+			totalUnder: "200",
+			totalUnderOdds: "12000"
+    		}
+		 */
 		oddsResult_total_update =
 			'0x6536306366613738303834366166363839373862343935373965356366333936000000000000000000000000000000000000000000000000000000000000283cffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffd3dc0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000c8ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffd12000000000000000000000000000000000000000000000000000000000000000c8ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffd120';
 		oddsResultArray_total_update = [oddsResult_total_update];
@@ -395,6 +507,22 @@ contract('TheRundownConsumer', (accounts) => {
 
 		oddsid_spread_update_line =
 			'0x6536306366613738303834366166363839373862343935373965356366333936';
+		/**
+		 * gameOdds = {
+			gameId: "0x6536306366613738303834366166363839373862343935373965356366333936",
+			homeOdds: "10300",
+			awayOdds: "-11300",
+			drawOdds: "0",
+			spreadHome: "550",
+			spreadHomeOdds: "11300",
+			spreadAway: "-550",
+			spreadAwayOdds: "-10300",
+			totalOver: "0",
+			totalOverOdds: "0",
+			totalUnder: "0",
+			totalUnderOdds: "0"
+    		}
+		 */
 		oddsResult_spread_update_line =
 			'0x6536306366613738303834366166363839373862343935373965356366333936000000000000000000000000000000000000000000000000000000000000283cffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffd3dc00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000226ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffd120fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffdda0000000000000000000000000000000000000000000000000000000000002ee00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000';
 		oddsResultArray_spread_update_line = [oddsResult_spread_update_line];
@@ -402,6 +530,22 @@ contract('TheRundownConsumer', (accounts) => {
 			'0x5bf0ea636f9515e1e1060e5a21e11ef8a628fa99b1effb8aa18624b02c6f36ed';
 
 		oddsid_total_update_line = '0x6536306366613738303834366166363839373862343935373965356366333936';
+		/**
+		 * gameOdds = {
+			gameId: "0x6536306366613738303834366166363839373862343935373965356366333936",
+			homeOdds: "10300",
+			awayOdds: "-11300",
+			drawOdds: "0",
+			spreadHome: "0",
+			spreadHomeOdds: "0",
+			spreadAway: "",
+			spreadAwayOdds: "0",
+			totalOver: "210",
+			totalOverOdds: "-12000",
+			totalUnder: "210",
+			totalUnderOdds: "12000"
+    		}
+		 */
 		oddsResult_total_update_line =
 			'0x6536306366613738303834366166363839373862343935373965356366333936000000000000000000000000000000000000000000000000000000000000283cffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffd3dc0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000d2ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffd12000000000000000000000000000000000000000000000000000000000000000d2ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffd120';
 		oddsResultArray_total_update_line = [oddsResult_total_update_line];
@@ -415,10 +559,42 @@ contract('TheRundownConsumer', (accounts) => {
 		dummyAddress = '0xb69e74324bc030f1b8889236efa461496d439226';
 
 		oddsid_create_all = '0x6536306366613738303834366166363839373862343935373965356366333936';
+		/**
+		 * gameOdds = {
+			gameId: "0x6536306366613738303834366166363839373862343935373965356366333936",
+			homeOdds: "-20700",
+			awayOdds: "17700",
+			drawOdds: "0",
+			spreadHome: "550",
+			spreadHomeOdds: "-12000",
+			spreadAway: "-550",
+			spreadAwayOdds: "12000",
+			totalOver: "2000",
+			totalOverOdds: "-12000",
+			totalUnder: "2000",
+			totalUnderOdds: "12000"
+			}
+		 */
 		oddsid_create_result_1 =
 			'0x6536306366613738303834366166363839373862343935373965356366333936ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffaf24000000000000000000000000000000000000000000000000000000000000452400000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000226ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffd120fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffddaffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffd1200000000000000000000000000000000000000000000000000000000000004e20ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffd1200000000000000000000000000000000000000000000000000000000000004e20ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffd120';
 		oddsid_create_result_array_1 = [oddsid_create_result_1];
 		reqIdOdds_create_1 = '0x5bf0ea636f9515e1e1060e5a21e11ef8a628fa99b1effb8aa18624b02c6f36ed';
+		/**
+		 * gameOdds = {
+			gameId: "0x6536306366613738303834366166363839373862343935373965356366333936",
+			homeOdds: "-20700",
+			awayOdds: "17700",
+			drawOdds: "0",
+			spreadHome: "-550",
+			spreadHomeOdds: "-12000",
+			spreadAway: "-550",
+			spreadAwayOdds: "12000",
+			totalOver: "2000",
+			totalOverOdds: "-12000",
+			totalUnder: "2000",
+			totalUnderOdds: "12000"
+			}
+		 */
 		oddsid_create_result_2 =
 			'0x6536306366613738303834366166363839373862343935373965356366333936ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffaf2400000000000000000000000000000000000000000000000000000000000045240000000000000000000000000000000000000000000000000000000000000000fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffddaffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffd1200000000000000000000000000000000000000000000000000000000000000226ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffd1200000000000000000000000000000000000000000000000000000000000004e20ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffd1200000000000000000000000000000000000000000000000000000000000004e20ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffd120';
 		oddsid_create_result_array_2 = [oddsid_create_result_2];
@@ -897,7 +1073,7 @@ contract('TheRundownConsumer', (accounts) => {
 
 			let marketAdd = await TherundownConsumerDeployed.marketPerGameId(gameFootballid1);
 			assert.equal(false, await TherundownConsumerDeployed.canMarketBeUpdated(dummyAddress));
-			assert.equal(true, await TherundownConsumerDeployed.canMarketBeUpdated(marketAdd));
+			assert.equal(false, await TherundownConsumerDeployed.canMarketBeUpdated(marketAdd));
 
 			// check if event is emited
 			assert.eventEqual(tx_create.logs[tx_create.logs.length - 1], 'CreateSportsMarket', {
@@ -2236,9 +2412,16 @@ contract('TheRundownConsumer', (accounts) => {
 
 			await fastForward(await currentTime());
 
-			const tx_2 = await TherundownConsumerDeployed.cancelMarketManually(marketAdd, false, {
-				from: third,
-			});
+			const tx_2 = await TherundownConsumerDeployed.resolveMarketManually(
+				marketAdd,
+				0,
+				0,
+				0,
+				false,
+				{
+					from: third,
+				}
+			);
 		});
 		it('Resolve game 1 Manually, check results', async () => {
 			await fastForward(gameFootballTime - (await currentTime()) - SECOND);
@@ -2288,36 +2471,51 @@ contract('TheRundownConsumer', (accounts) => {
 			await fastForward(gameFootballTime - (await currentTime()) + 3 * HOUR);
 
 			await expect(
-				TherundownConsumerDeployed.resolveMarketManually(marketAdd, 2, 1, 1, { from: second })
+				TherundownConsumerDeployed.resolveMarketManually(marketAdd, 2, 1, 1, false, {
+					from: second,
+				})
 			).to.be.revertedWith('ID10');
 			await expect(
-				TherundownConsumerDeployed.resolveMarketManually(marketAdd, 4, 1, 1, { from: third })
+				TherundownConsumerDeployed.resolveMarketManually(marketAdd, 4, 1, 1, false, { from: third })
 			).to.be.revertedWith('ID15');
 			await expect(
-				TherundownConsumerDeployed.resolveMarketManually(marketAdd, 2, 2, 1, { from: third })
+				TherundownConsumerDeployed.resolveMarketManually(marketAdd, 2, 2, 1, false, { from: third })
 			).to.be.revertedWith('ID15');
 			await expect(
-				TherundownConsumerDeployed.resolveMarketManually(marketAdd, 2, 1, 1, { from: third })
+				TherundownConsumerDeployed.resolveMarketManually(marketAdd, 2, 1, 1, false, { from: third })
 			).to.be.revertedWith('ID15');
 			await expect(
-				TherundownConsumerDeployed.resolveMarketManually(marketAdd, 1, 1, 1, { from: third })
+				TherundownConsumerDeployed.resolveMarketManually(marketAdd, 1, 1, 1, false, { from: third })
 			).to.be.revertedWith('ID15');
 			await expect(
-				TherundownConsumerDeployed.resolveMarketManually(marketAdd, 1, 1, 2, { from: third })
+				TherundownConsumerDeployed.resolveMarketManually(marketAdd, 1, 1, 2, false, { from: third })
 			).to.be.revertedWith('ID15');
 			await expect(
-				TherundownConsumerDeployed.resolveMarketManually(marketAdd, 0, 1, 1, { from: third })
+				TherundownConsumerDeployed.resolveMarketManually(marketAdd, 0, 1, 1, false, { from: third })
 			).to.be.revertedWith('ID15');
 			await expect(
-				TherundownConsumerDeployed.resolveMarketManually(marketAdd, 3, 2, 1, { from: third })
+				TherundownConsumerDeployed.resolveMarketManually(marketAdd, 3, 2, 1, false, { from: third })
 			).to.be.revertedWith('ID15');
 			await expect(
-				TherundownConsumerDeployed.resolveMarketManually(marketAdd, 3, 1, 2, { from: third })
+				TherundownConsumerDeployed.resolveMarketManually(marketAdd, 3, 1, 2, false, { from: third })
 			).to.be.revertedWith('ID15');
 
-			const tx_2 = await TherundownConsumerDeployed.resolveMarketManually(marketAdd, 2, 1, 2, {
-				from: third,
-			});
+			await expect(
+				TherundownConsumerDeployed.resolveMarketManually(marketAdd, 2, 1, 2, true, {
+					from: third,
+				})
+			).to.be.revertedWith('ID17');
+
+			const tx_2 = await TherundownConsumerDeployed.resolveMarketManually(
+				marketAdd,
+				2,
+				1,
+				2,
+				false,
+				{
+					from: third,
+				}
+			);
 
 			// check if event is emited
 			assert.eventEqual(tx_2.logs[1], 'ResolveSportsMarket', {
@@ -2327,7 +2525,7 @@ contract('TheRundownConsumer', (accounts) => {
 			});
 
 			await expect(
-				TherundownConsumerDeployed.resolveMarketManually(marketAdd, 2, 1, 2, { from: third })
+				TherundownConsumerDeployed.resolveMarketManually(marketAdd, 2, 1, 2, false, { from: third })
 			).to.be.revertedWith('ID13');
 
 			assert.equal(1, await gamesQueue.getLengthUnproccessedGames());
@@ -2390,15 +2588,24 @@ contract('TheRundownConsumer', (accounts) => {
 			await fastForward(gameFootballTime - (await currentTime()) + 3 * HOUR);
 
 			await expect(
-				TherundownConsumerDeployed.resolveMarketManually(marketAdd, 2, 1, 2, { from: second })
+				TherundownConsumerDeployed.resolveMarketManually(marketAdd, 2, 1, 2, false, {
+					from: second,
+				})
 			).to.be.revertedWith('ID10');
 			await expect(
-				TherundownConsumerDeployed.resolveMarketManually(marketAdd, 4, 0, 0, { from: third })
+				TherundownConsumerDeployed.resolveMarketManually(marketAdd, 4, 0, 0, false, { from: third })
 			).to.be.revertedWith('ID15');
 
-			const tx_2 = await TherundownConsumerDeployed.resolveMarketManually(marketAdd, 1, 2, 1, {
-				from: third,
-			});
+			const tx_2 = await TherundownConsumerDeployed.resolveMarketManually(
+				marketAdd,
+				1,
+				2,
+				1,
+				false,
+				{
+					from: third,
+				}
+			);
 
 			// check if event is emited
 			assert.eventEqual(tx_2.logs[0], 'GameResolved', {
@@ -2416,7 +2623,7 @@ contract('TheRundownConsumer', (accounts) => {
 			});
 
 			await expect(
-				TherundownConsumerDeployed.resolveMarketManually(marketAdd, 2, 1, 2, { from: third })
+				TherundownConsumerDeployed.resolveMarketManually(marketAdd, 2, 1, 2, false, { from: third })
 			).to.be.revertedWith('ID13');
 
 			assert.equal(1, await gamesQueue.getLengthUnproccessedGames());
@@ -2489,31 +2696,41 @@ contract('TheRundownConsumer', (accounts) => {
 			await fastForward(await currentTime());
 
 			await expect(
-				TherundownConsumerDeployed.cancelMarketManually(marketAdd, false, { from: second })
+				TherundownConsumerDeployed.resolveMarketManually(marketAdd, 3, 0, 0, false, {
+					from: second,
+				})
 			).to.be.revertedWith('ID10');
 			await expect(
-				TherundownConsumerDeployed.cancelMarketManually(second, false, { from: third })
-			).to.be.revertedWith('ID12');
+				TherundownConsumerDeployed.resolveMarketManually(second, 3, 0, 0, false, { from: third })
+			).to.be.revertedWith('ID14');
 			await expect(
-				TherundownConsumerDeployed.resolveMarketManually(marketAdd, 3, 0, 0, { from: third })
+				TherundownConsumerDeployed.resolveMarketManually(marketAdd, 3, 0, 0, false, { from: third })
 			).to.be.revertedWith('ID15');
 
-			const tx_2 = await TherundownConsumerDeployed.cancelMarketManually(marketAdd, false, {
-				from: third,
-			});
+			const tx_2 = await TherundownConsumerDeployed.resolveMarketManually(
+				marketAdd,
+				0,
+				0,
+				0,
+				false,
+				{
+					from: third,
+				}
+			);
 
 			// check if event is emited
-			assert.eventEqual(tx_2.logs[0], 'CancelSportsMarket', {
-				_marketAddress: marketAdd,
+			assert.eventEqual(tx_2.logs[0], 'GameResolved', {
+				_requestId: gameid1,
+				_sportId: sportId_4,
 				_id: gameid1,
 			});
 
 			await expect(
-				TherundownConsumerDeployed.resolveMarketManually(marketAdd, 2, 1, 2, { from: third })
+				TherundownConsumerDeployed.resolveMarketManually(marketAdd, 2, 1, 2, false, { from: third })
 			).to.be.revertedWith('ID13');
 			await expect(
-				TherundownConsumerDeployed.cancelMarketManually(marketAdd, false, { from: third })
-			).to.be.revertedWith('ID11');
+				TherundownConsumerDeployed.resolveMarketManually(marketAdd, 0, 0, 0, false, { from: third })
+			).to.be.revertedWith('ID13');
 
 			assert.equal(1, await gamesQueue.getLengthUnproccessedGames());
 			assert.equal(0, await gamesQueue.unproccessedGamesIndex(gameid1));
@@ -2592,8 +2809,8 @@ contract('TheRundownConsumer', (accounts) => {
 
 			// invalid odds zero as draw
 			const tx_odds = await TherundownConsumerDeployed.fulfillGamesOdds(
-				reqIdOdds_1,
-				oddsResultArray_1,
+				reqIdOdds_2,
+				oddsResultArray_2,
 				{
 					from: wrapper,
 				}
@@ -2781,9 +2998,16 @@ contract('TheRundownConsumer', (accounts) => {
 			// market is paused odds are not in threshold
 			assert.equal(true, await deployedMarket.paused());
 
-			const tx_cancel = await TherundownConsumerDeployed.cancelMarketManually(marketAdd, true, {
-				from: third,
-			});
+			const tx_cancel = await TherundownConsumerDeployed.resolveMarketManually(
+				marketAdd,
+				0,
+				0,
+				0,
+				true,
+				{
+					from: third,
+				}
+			);
 
 			let resultAfterCancel = await GamesOddsObtainerDeployed.getOddsForGame(gameid1);
 			assert.bnEqual(-20700, resultAfterCancel[0]);
@@ -2802,10 +3026,16 @@ contract('TheRundownConsumer', (accounts) => {
 			});
 
 			// check if events are emited
-			assert.eventEqual(tx_cancel.logs[1], 'CancelSportsMarket', {
-				_marketAddress: marketAdd,
+			assert.eventEqual(tx_cancel.logs[1], 'GameResolved', {
+				_requestId: gameid1,
+				_sportId: sportId_4,
 				_id: gameid1,
 			});
+
+			assert.eventEqual(tx_cancel.logs[2], 'CancelSportsMarket', {
+				_marketAddress: marketAdd,
+			});
+
 			assert.equal(true, await TherundownConsumerDeployed.marketCanceled(marketAdd));
 			assert.equal(false, await deployedMarket.paused());
 		});
@@ -4072,12 +4302,18 @@ contract('TheRundownConsumer', (accounts) => {
 
 	describe('Odds obtainer management', () => {
 		it('Test owner functions', async () => {
-			const tx_setContracts = await GamesOddsObtainerDeployed.setContracts(first, second, third, {
-				from: owner,
-			});
+			const tx_setContracts = await GamesOddsObtainerDeployed.setContracts(
+				first,
+				second,
+				third,
+				fourth,
+				{
+					from: owner,
+				}
+			);
 
 			await expect(
-				GamesOddsObtainerDeployed.setContracts(first, second, third, { from: wrapper })
+				GamesOddsObtainerDeployed.setContracts(first, second, third, fourth, { from: wrapper })
 			).to.be.revertedWith('Only the contract owner may perform this action');
 
 			// check if event is emited
@@ -4085,6 +4321,7 @@ contract('TheRundownConsumer', (accounts) => {
 				_consumer: first,
 				_verifier: second,
 				_sportsManager: third,
+				_receiver: fourth,
 			});
 
 			const tx_setSupportedSportForTotalAndSpread =
