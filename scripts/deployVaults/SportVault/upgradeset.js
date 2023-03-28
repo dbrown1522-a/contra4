@@ -44,16 +44,22 @@ async function main() {
 		proxySUSD = getTargetAddress('ExoticUSD', network);
 	}
 
+	if (networkObj.chainId == 42161) {
+		networkObj.name = 'arbitrumOne';
+		network = 'arbitrumOne';
+		proxySUSD = getTargetAddress('ProxyUSDC', network);
+	}
+
 	console.log('Account is: ' + owner.address);
 	console.log('Network:' + network);
 
-	const vaultAddress = getTargetAddress('SportVaultSafu', network);
+	const vaultAddress = getTargetAddress('SportVaultDegen', network);
 	console.log('Found Vault at:', vaultAddress);
 
 	const Vault = await ethers.getContractFactory('SportVault');
 	const Vaultdeployed = await Vault.attach(vaultAddress);
 
-	await Vaultdeployed.setSkewImpactLimit(w3utils.toWei('-0.005'), { from: owner.address });
+	await Vaultdeployed.setSkewImpactLimit(w3utils.toWei('-0.04'), { from: owner.address });
 	// const week = 7 * 24 * 60 * 60;
 	// await Vaultdeployed.setRoundLength(week, { from: owner.address });
 }
