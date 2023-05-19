@@ -216,7 +216,8 @@ contract('ParlayAMM', (accounts) => {
 		Referrals,
 		ParlayVerifier,
 		SportsAMM,
-		SportAMMLiquidityPool;
+		SportAMMLiquidityPool,
+		ParlayAMMLiquidityPool;
 
 	let verifier;
 
