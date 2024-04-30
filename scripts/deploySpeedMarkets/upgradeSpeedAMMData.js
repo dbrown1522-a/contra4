@@ -67,11 +67,21 @@ async function main() {
 		network = 'bsc';
 		proxySUSD = getTargetAddress('BUSD', network);
 	}
+	if (networkObj.chainId == 168587773) {
+		networkObj.name = 'blastSepolia';
+		network = 'blastSepolia';
+		proxySUSD = getTargetAddress('ExoticUSD', network);
+	}
 
 	const speedMarketsAMMDataAddress = getTargetAddress('SpeedMarketsAMMData', network);
 	const SpeedMarketsAMMData = await ethers.getContractFactory('SpeedMarketsAMMData');
 
-	if (networkObj.chainId == 42 || networkObj.chainId == 5 || networkObj.chainId == 420) {
+	if (
+		networkObj.chainId == 42 ||
+		networkObj.chainId == 5 ||
+		networkObj.chainId == 420 ||
+		networkObj.chainId == 168587773
+	) {
 		await upgrades.upgradeProxy(speedMarketsAMMDataAddress, SpeedMarketsAMMData);
 		await delay(15000);
 
