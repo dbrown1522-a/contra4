@@ -514,6 +514,36 @@
       "address": "0xd26EC8c2b9ae45F6753271183f95A1cE69D0E671",
       "txHash": "0xcf7f54b2cbedd40b0b18c241e01023a252ec741903be74acd97630fcbf9415a2",
       "kind": "transparent"
+    },
+    {
+      "address": "0x7f9e03e40d8b95419C7BdF30D256d08f2Ec11Dba",
+      "txHash": "0x531114c891a36fcd858429ad17ae7583ab6ce58e89995d68cda2e69cbe59d446",
+      "kind": "transparent"
+    },
+    {
+      "address": "0x056B3ce3dA5b7eE7e7Df7Fd428053A5993B9A4f0",
+      "txHash": "0x9c9dc3daed1c3a81c9b6c02c34454e15b4926d9289c035b7e50e54b0129b8d8d",
+      "kind": "transparent"
+    },
+    {
+      "address": "0x9Ce94cdf8eCd57cec0835767528DC88628891dd9",
+      "txHash": "0xd723bfde95d314cdfbfb23720faf72dd795c58ec38bcb680cd86e23d4774142a",
+      "kind": "transparent"
+    },
+    {
+      "address": "0xEd59dCA9c272FbC0ca4637F32ab32CBDB62E856B",
+      "txHash": "0xf27f2d4b72abb28e7ae9439adb535fcadc2e8eb31118d7b396e9067cf01a8d02",
+      "kind": "transparent"
+    },
+    {
+      "address": "0x47Da40be6B617d0199ADF1Ec3550f3875b246124",
+      "txHash": "0xfcaa28904c3c49c534dff11b9ac4dc09b3e227449f5e68e7cbf80e1cecd26910",
+      "kind": "transparent"
+    },
+    {
+      "address": "0xE7f346cEB3765B664c7896701fF1BC42b936f596",
+      "txHash": "0x90b80be5f976f6c5f2ba26579544dab968dbb8dcba6d69b68754b39ed772a562",
+      "kind": "transparent"
     }
   ],
   "impls": {
