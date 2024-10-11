@@ -544,6 +544,16 @@
       "address": "0xE7f346cEB3765B664c7896701fF1BC42b936f596",
       "txHash": "0x90b80be5f976f6c5f2ba26579544dab968dbb8dcba6d69b68754b39ed772a562",
       "kind": "transparent"
+    },
+    {
+      "address": "0xA84b0E34317Af5C6Dcd8f4985fbd61cb5f980418",
+      "txHash": "0x9dd6dce8fb3704fec8d001172be55d8a78b3b23a895d08b9900da4b437fd5ade",
+      "kind": "transparent"
+    },
+    {
+      "address": "0xE69AF31bBB306d45577746861C75912bc66C3700",
+      "txHash": "0xdf9bd2bb0c577dc06ed6a5f0b5940eef373abb112fa49ad3185f795ddefead00",
+      "kind": "transparent"
     }
   ],
   "impls": {
@@ -127497,6 +127507,91 @@
           },
           "t_array(t_uint256)50_storage": {
             "label": "uint256[50]"
+          }
+        }
+      }
+    },
+    "c890663f013e39609a8daafa0bc0822f17df221a3fb14b1bce47a78cb4cf25de": {
+      "address": "0xDb36A40e866c2ef7ba30385AbFD6335580631eaf",
+      "txHash": "0x889d1aa2cdd74885a38fc1988ea7edf3c9cb83f3b2ba862b450a925c974795d9",
+      "layout": {
+        "storage": [
+          {
+            "contract": "Initializable",
+            "label": "_initialized",
+            "type": "t_bool",
+            "src": "@openzeppelin\\contracts-upgradeable\\proxy\\utils\\Initializable.sol:39"
+          },
+          {
+            "contract": "Initializable",
+            "label": "_initializing",
+            "type": "t_bool",
+            "src": "@openzeppelin\\contracts-upgradeable\\proxy\\utils\\Initializable.sol:44"
+          },
+          {
+            "contract": "ProxyOwned",
+            "label": "owner",
+            "type": "t_address",
+            "src": "contracts\\utils\\proxy\\solidity-0.8.0\\ProxyOwned.sol:7"
+          },
+          {
+            "contract": "ProxyOwned",
+            "label": "nominatedOwner",
+            "type": "t_address",
+            "src": "contracts\\utils\\proxy\\solidity-0.8.0\\ProxyOwned.sol:8"
+          },
+          {
+            "contract": "ProxyOwned",
+            "label": "_initialized",
+            "type": "t_bool",
+            "src": "contracts\\utils\\proxy\\solidity-0.8.0\\ProxyOwned.sol:9"
+          },
+          {
+            "contract": "ProxyOwned",
+            "label": "_transferredAtInit",
+            "type": "t_bool",
+            "src": "contracts\\utils\\proxy\\solidity-0.8.0\\ProxyOwned.sol:10"
+          },
+          {
+            "contract": "ProxyPausable",
+            "label": "lastPauseTime",
+            "type": "t_uint256",
+            "src": "contracts\\utils\\proxy\\solidity-0.8.0\\ProxyPausable.sol:11"
+          },
+          {
+            "contract": "ProxyPausable",
+            "label": "paused",
+            "type": "t_bool",
+            "src": "contracts\\utils\\proxy\\solidity-0.8.0\\ProxyPausable.sol:12"
+          },
+          {
+            "contract": "PositionalMarketData",
+            "label": "manager",
+            "type": "t_address",
+            "src": "contracts\\Positions\\PositionalMarketData.sol:124"
+          },
+          {
+            "contract": "PositionalMarketData",
+            "label": "thalesAMM",
+            "type": "t_address",
+            "src": "contracts\\Positions\\PositionalMarketData.sol:125"
+          },
+          {
+            "contract": "PositionalMarketData",
+            "label": "rangedMarketsAMM",
+            "type": "t_address",
+            "src": "contracts\\Positions\\PositionalMarketData.sol:126"
+          }
+        ],
+        "types": {
+          "t_address": {
+            "label": "address"
+          },
+          "t_uint256": {
+            "label": "uint256"
+          },
+          "t_bool": {
+            "label": "bool"
           }
         }
       }
