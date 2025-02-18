@@ -4337,101 +4337,101 @@
             "contract": "Initializable",
             "label": "initialized",
             "type": "t_bool",
-            "src": "@openzeppelin\\upgrades-core\\contracts\\Initializable.sol:23"
+            "src": "@openzeppelin/upgrades-core/contracts/Initializable.sol:23"
           },
           {
             "contract": "Initializable",
             "label": "initializing",
             "type": "t_bool",
-            "src": "@openzeppelin\\upgrades-core\\contracts\\Initializable.sol:28"
+            "src": "@openzeppelin/upgrades-core/contracts/Initializable.sol:28"
           },
           {
             "contract": "Initializable",
             "label": "______gap",
             "type": "t_array(t_uint256)50_storage",
-            "src": "@openzeppelin\\upgrades-core\\contracts\\Initializable.sol:63"
+            "src": "@openzeppelin/upgrades-core/contracts/Initializable.sol:63"
           },
           {
             "contract": "ProxyOwned",
             "label": "owner",
             "type": "t_address",
-            "src": "contracts\\utils\\proxy\\ProxyOwned.sol:6"
+            "src": "contracts/utils/proxy/ProxyOwned.sol:7"
           },
           {
             "contract": "ProxyOwned",
             "label": "nominatedOwner",
             "type": "t_address",
-            "src": "contracts\\utils\\proxy\\ProxyOwned.sol:7"
+            "src": "contracts/utils/proxy/ProxyOwned.sol:8"
           },
           {
             "contract": "ProxyOwned",
             "label": "_initialized",
             "type": "t_bool",
-            "src": "contracts\\utils\\proxy\\ProxyOwned.sol:8"
+            "src": "contracts/utils/proxy/ProxyOwned.sol:9"
           },
           {
             "contract": "ProxyOwned",
             "label": "_transferredAtInit",
             "type": "t_bool",
-            "src": "contracts\\utils\\proxy\\ProxyOwned.sol:9"
+            "src": "contracts/utils/proxy/ProxyOwned.sol:10"
           },
           {
             "contract": "ProxyReentrancyGuard",
             "label": "_guardCounter",
             "type": "t_uint256",
-            "src": "contracts\\utils\\proxy\\ProxyReentrancyGuard.sol:17"
+            "src": "contracts/utils/proxy/ProxyReentrancyGuard.sol:19"
           },
           {
             "contract": "ProxyReentrancyGuard",
             "label": "_initialized",
             "type": "t_bool",
-            "src": "contracts\\utils\\proxy\\ProxyReentrancyGuard.sol:18"
+            "src": "contracts/utils/proxy/ProxyReentrancyGuard.sol:20"
           },
           {
             "contract": "ProxyPausable",
             "label": "lastPauseTime",
             "type": "t_uint256",
-            "src": "contracts\\utils\\proxy\\ProxyPausable.sol:9"
+            "src": "contracts/utils/proxy/ProxyPausable.sol:11"
           },
           {
             "contract": "ProxyPausable",
             "label": "paused",
             "type": "t_bool",
-            "src": "contracts\\utils\\proxy\\ProxyPausable.sol:10"
+            "src": "contracts/utils/proxy/ProxyPausable.sol:12"
           },
           {
             "contract": "ThalesStakingRewardsPool",
             "label": "iStakingThales",
-            "type": "t_contract(IStakingThales)24165",
-            "src": "contracts\\EscrowAndStaking\\ThalesStakingRewardsPool.sol:20"
+            "type": "t_contract(IStakingThales)6917",
+            "src": "contracts/EscrowAndStaking/ThalesStakingRewardsPool.sol:28"
           },
           {
             "contract": "ThalesStakingRewardsPool",
             "label": "iEscrowThales",
-            "type": "t_contract(IEscrowThales)23966",
-            "src": "contracts\\EscrowAndStaking\\ThalesStakingRewardsPool.sol:21"
+            "type": "t_contract(IEscrowThales)6390",
+            "src": "contracts/EscrowAndStaking/ThalesStakingRewardsPool.sol:29"
           },
           {
             "contract": "ThalesStakingRewardsPool",
             "label": "rewardToken",
-            "type": "t_contract(IERC20)29117",
-            "src": "contracts\\EscrowAndStaking\\ThalesStakingRewardsPool.sol:22"
+            "type": "t_contract(IERC20)9679",
+            "src": "contracts/EscrowAndStaking/ThalesStakingRewardsPool.sol:30"
           },
           {
             "contract": "ThalesStakingRewardsPool",
             "label": "lifetimeClaimedRewards",
             "type": "t_uint256",
-            "src": "contracts\\EscrowAndStaking\\ThalesStakingRewardsPool.sol:24"
+            "src": "contracts/EscrowAndStaking/ThalesStakingRewardsPool.sol:32"
           }
         ],
         "types": {
-          "t_contract(IStakingThales)24165": {
+          "t_contract(IStakingThales)6917": {
             "label": "contract IStakingThales"
           },
-          "t_contract(IEscrowThales)23966": {
+          "t_contract(IEscrowThales)6390": {
             "label": "contract IEscrowThales"
           },
-          "t_contract(IERC20)29117": {
+          "t_contract(IERC20)9679": {
             "label": "contract IERC20"
           },
           "t_uint256": {
@@ -128289,6 +128289,127 @@
           },
           "t_contract(IMultiCollateralOnOffRamp)15982": {
             "label": "contract IMultiCollateralOnOffRamp"
+          }
+        }
+      }
+    },
+    "0673421a3320b0aae0ffbba91de09d6bc61ff9232158ef20212d233c81b5689c": {
+      "address": "0x9feB5006C206Bb9d9Bf32003DA7c69b947969590",
+      "txHash": "0x82274acb204979d63a5f641b98affb096db73d249d10d0045b20331e0e0802c7",
+      "layout": {
+        "storage": [
+          {
+            "contract": "Initializable",
+            "label": "initialized",
+            "type": "t_bool",
+            "src": "@openzeppelin/upgrades-core/contracts/Initializable.sol:23"
+          },
+          {
+            "contract": "Initializable",
+            "label": "initializing",
+            "type": "t_bool",
+            "src": "@openzeppelin/upgrades-core/contracts/Initializable.sol:28"
+          },
+          {
+            "contract": "Initializable",
+            "label": "______gap",
+            "type": "t_array(t_uint256)50_storage",
+            "src": "@openzeppelin/upgrades-core/contracts/Initializable.sol:63"
+          },
+          {
+            "contract": "ProxyOwned",
+            "label": "owner",
+            "type": "t_address",
+            "src": "contracts/utils/proxy/ProxyOwned.sol:7"
+          },
+          {
+            "contract": "ProxyOwned",
+            "label": "nominatedOwner",
+            "type": "t_address",
+            "src": "contracts/utils/proxy/ProxyOwned.sol:8"
+          },
+          {
+            "contract": "ProxyOwned",
+            "label": "_initialized",
+            "type": "t_bool",
+            "src": "contracts/utils/proxy/ProxyOwned.sol:9"
+          },
+          {
+            "contract": "ProxyOwned",
+            "label": "_transferredAtInit",
+            "type": "t_bool",
+            "src": "contracts/utils/proxy/ProxyOwned.sol:10"
+          },
+          {
+            "contract": "ProxyReentrancyGuard",
+            "label": "_guardCounter",
+            "type": "t_uint256",
+            "src": "contracts/utils/proxy/ProxyReentrancyGuard.sol:19"
+          },
+          {
+            "contract": "ProxyReentrancyGuard",
+            "label": "_initialized",
+            "type": "t_bool",
+            "src": "contracts/utils/proxy/ProxyReentrancyGuard.sol:20"
+          },
+          {
+            "contract": "ProxyPausable",
+            "label": "lastPauseTime",
+            "type": "t_uint256",
+            "src": "contracts/utils/proxy/ProxyPausable.sol:11"
+          },
+          {
+            "contract": "ProxyPausable",
+            "label": "paused",
+            "type": "t_bool",
+            "src": "contracts/utils/proxy/ProxyPausable.sol:12"
+          },
+          {
+            "contract": "ThalesStakingRewardsPool",
+            "label": "iStakingThales",
+            "type": "t_contract(IStakingThales)6942",
+            "src": "contracts/EscrowAndStaking/ThalesStakingRewardsPool.sol:28"
+          },
+          {
+            "contract": "ThalesStakingRewardsPool",
+            "label": "iEscrowThales",
+            "type": "t_contract(IEscrowThales)6415",
+            "src": "contracts/EscrowAndStaking/ThalesStakingRewardsPool.sol:29"
+          },
+          {
+            "contract": "ThalesStakingRewardsPool",
+            "label": "rewardToken",
+            "type": "t_contract(IERC20)9704",
+            "src": "contracts/EscrowAndStaking/ThalesStakingRewardsPool.sol:30"
+          },
+          {
+            "contract": "ThalesStakingRewardsPool",
+            "label": "lifetimeClaimedRewards",
+            "type": "t_uint256",
+            "src": "contracts/EscrowAndStaking/ThalesStakingRewardsPool.sol:32"
+          }
+        ],
+        "types": {
+          "t_contract(IStakingThales)6942": {
+            "label": "contract IStakingThales"
+          },
+          "t_contract(IEscrowThales)6415": {
+            "label": "contract IEscrowThales"
+          },
+          "t_contract(IERC20)9704": {
+            "label": "contract IERC20"
+          },
+          "t_uint256": {
+            "label": "uint256"
+          },
+          "t_bool": {
+            "label": "bool"
+          },
+          "t_address": {
+            "label": "address"
+          },
+          "t_array(t_uint256)50_storage": {
+            "label": "uint256[50]"
           }
         }
       }
