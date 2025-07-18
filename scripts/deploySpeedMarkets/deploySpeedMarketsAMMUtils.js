@@ -62,9 +62,13 @@ async function main() {
 	console.log('Network:' + network);
 	console.log('Network id:' + networkObj.chainId);
 
+	const addressManagerAddress = getTargetAddress('AddressManager', network);
+	console.log('AddressManager address:', addressManagerAddress);
+
 	const SpeedMarketsAMMUtils = await ethers.getContractFactory('SpeedMarketsAMMUtils');
 	const SpeedMarketsAMMUtilsDeployed = await upgrades.deployProxy(SpeedMarketsAMMUtils, [
 		owner.address,
+		addressManagerAddress,
 	]);
 	await SpeedMarketsAMMUtilsDeployed.deployed();
 
