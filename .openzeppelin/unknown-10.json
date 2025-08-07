@@ -554,6 +554,26 @@
       "address": "0xE69AF31bBB306d45577746861C75912bc66C3700",
       "txHash": "0xdf9bd2bb0c577dc06ed6a5f0b5940eef373abb112fa49ad3185f795ddefead00",
       "kind": "transparent"
+    },
+    {
+      "address": "0x6F37C912a290035A3bdaf78044bC8C461347ad4f",
+      "txHash": "0x4fcd09b4ea283ed55ee56fa76bfd2ffbecdd3737759d9805e183a8e3cbe976fd",
+      "kind": "transparent"
+    },
+    {
+      "address": "0x932DE91bF3fC1C316bA1a2e0136bEb9D4FB6B965",
+      "txHash": "0x312da9e3a72047372c515ef070a53ede61c4b36f17e399bfbffe5280efc0ea1d",
+      "kind": "transparent"
+    },
+    {
+      "address": "0x012Aed94088c09B082A783C3D053C0e9FD14f052",
+      "txHash": "0x38d6ed8fae21c5a6d3b4cf58b5d3fd17a0a92ffd40c57ce25d4bec7fba853d9e",
+      "kind": "transparent"
+    },
+    {
+      "address": "0xE599397ce97B8095d73aD72587649B2e9710A90D",
+      "txHash": "0x0a1b1c96d80e0413927df3640beaefa9a83cccd05714597167ff8f9e4ab93800",
+      "kind": "transparent"
     }
   ],
   "impls": {
@@ -125779,275 +125799,275 @@
             "contract": "Initializable",
             "label": "_initialized",
             "type": "t_bool",
-            "src": "@openzeppelin\\contracts-upgradeable\\proxy\\utils\\Initializable.sol:39"
+            "src": "@openzeppelin/contracts-upgradeable/proxy/utils/Initializable.sol:39"
           },
           {
             "contract": "Initializable",
             "label": "_initializing",
             "type": "t_bool",
-            "src": "@openzeppelin\\contracts-upgradeable\\proxy\\utils\\Initializable.sol:44"
+            "src": "@openzeppelin/contracts-upgradeable/proxy/utils/Initializable.sol:44"
           },
           {
             "contract": "ProxyOwned",
             "label": "owner",
             "type": "t_address",
-            "src": "contracts\\utils\\proxy\\solidity-0.8.0\\ProxyOwned.sol:7"
+            "src": "contracts/utils/proxy/solidity-0.8.0/ProxyOwned.sol:7"
           },
           {
             "contract": "ProxyOwned",
             "label": "nominatedOwner",
             "type": "t_address",
-            "src": "contracts\\utils\\proxy\\solidity-0.8.0\\ProxyOwned.sol:8"
+            "src": "contracts/utils/proxy/solidity-0.8.0/ProxyOwned.sol:8"
           },
           {
             "contract": "ProxyOwned",
             "label": "_initialized",
             "type": "t_bool",
-            "src": "contracts\\utils\\proxy\\solidity-0.8.0\\ProxyOwned.sol:9"
+            "src": "contracts/utils/proxy/solidity-0.8.0/ProxyOwned.sol:9"
           },
           {
             "contract": "ProxyOwned",
             "label": "_transferredAtInit",
             "type": "t_bool",
-            "src": "contracts\\utils\\proxy\\solidity-0.8.0\\ProxyOwned.sol:10"
+            "src": "contracts/utils/proxy/solidity-0.8.0/ProxyOwned.sol:10"
           },
           {
             "contract": "ProxyPausable",
             "label": "lastPauseTime",
             "type": "t_uint256",
-            "src": "contracts\\utils\\proxy\\solidity-0.8.0\\ProxyPausable.sol:11"
+            "src": "contracts/utils/proxy/solidity-0.8.0/ProxyPausable.sol:11"
           },
           {
             "contract": "ProxyPausable",
             "label": "paused",
             "type": "t_bool",
-            "src": "contracts\\utils\\proxy\\solidity-0.8.0\\ProxyPausable.sol:12"
+            "src": "contracts/utils/proxy/solidity-0.8.0/ProxyPausable.sol:12"
           },
           {
             "contract": "ProxyReentrancyGuard",
             "label": "_guardCounter",
             "type": "t_uint256",
-            "src": "contracts\\utils\\proxy\\solidity-0.8.0\\ProxyReentrancyGuard.sol:19"
+            "src": "contracts/utils/proxy/solidity-0.8.0/ProxyReentrancyGuard.sol:19"
           },
           {
             "contract": "ProxyReentrancyGuard",
             "label": "_initialized",
             "type": "t_bool",
-            "src": "contracts\\utils\\proxy\\solidity-0.8.0\\ProxyReentrancyGuard.sol:20"
+            "src": "contracts/utils/proxy/solidity-0.8.0/ProxyReentrancyGuard.sol:20"
           },
           {
             "contract": "SpeedMarketsAMM",
             "label": "_activeMarkets",
-            "type": "t_struct(AddressSet)117174_storage",
-            "src": "contracts\\SpeedMarkets\\SpeedMarketsAMM.sol:38"
+            "type": "t_struct(AddressSet)7099_storage",
+            "src": "contracts/SpeedMarkets/SpeedMarketsAMM.sol:38"
           },
           {
             "contract": "SpeedMarketsAMM",
             "label": "_maturedMarkets",
-            "type": "t_struct(AddressSet)117174_storage",
-            "src": "contracts\\SpeedMarkets\\SpeedMarketsAMM.sol:39"
+            "type": "t_struct(AddressSet)7099_storage",
+            "src": "contracts/SpeedMarkets/SpeedMarketsAMM.sol:39"
           },
           {
             "contract": "SpeedMarketsAMM",
             "label": "sUSD",
-            "type": "t_contract(IERC20Upgradeable)8368",
-            "src": "contracts\\SpeedMarkets\\SpeedMarketsAMM.sol:44"
+            "type": "t_contract(IERC20Upgradeable)470",
+            "src": "contracts/SpeedMarkets/SpeedMarketsAMM.sol:44"
           },
           {
             "contract": "SpeedMarketsAMM",
             "label": "speedMarketMastercopy",
             "type": "t_address",
-            "src": "contracts\\SpeedMarkets\\SpeedMarketsAMM.sol:46"
+            "src": "contracts/SpeedMarkets/SpeedMarketsAMM.sol:46"
           },
           {
             "contract": "SpeedMarketsAMM",
             "label": "safeBoxImpact",
             "type": "t_uint256",
-            "src": "contracts\\SpeedMarkets\\SpeedMarketsAMM.sol:48"
+            "src": "contracts/SpeedMarkets/SpeedMarketsAMM.sol:48"
           },
           {
             "contract": "SpeedMarketsAMM",
             "label": "lpFee",
             "type": "t_uint256",
-            "src": "contracts\\SpeedMarkets\\SpeedMarketsAMM.sol:49"
+            "src": "contracts/SpeedMarkets/SpeedMarketsAMM.sol:49"
           },
           {
             "contract": "SpeedMarketsAMM",
             "label": "safeBox",
             "type": "t_address",
-            "src": "contracts\\SpeedMarkets\\SpeedMarketsAMM.sol:51"
+            "src": "contracts/SpeedMarkets/SpeedMarketsAMM.sol:51"
           },
           {
             "contract": "SpeedMarketsAMM",
             "label": "supportedAsset",
             "type": "t_mapping(t_bytes32,t_bool)",
-            "src": "contracts\\SpeedMarkets\\SpeedMarketsAMM.sol:53"
+            "src": "contracts/SpeedMarkets/SpeedMarketsAMM.sol:53"
           },
           {
             "contract": "SpeedMarketsAMM",
             "label": "minimalTimeToMaturity",
             "type": "t_uint256",
-            "src": "contracts\\SpeedMarkets\\SpeedMarketsAMM.sol:55"
+            "src": "contracts/SpeedMarkets/SpeedMarketsAMM.sol:55"
           },
           {
             "contract": "SpeedMarketsAMM",
             "label": "maximalTimeToMaturity",
             "type": "t_uint256",
-            "src": "contracts\\SpeedMarkets\\SpeedMarketsAMM.sol:56"
+            "src": "contracts/SpeedMarkets/SpeedMarketsAMM.sol:56"
           },
           {
             "contract": "SpeedMarketsAMM",
             "label": "minBuyinAmount",
             "type": "t_uint256",
-            "src": "contracts\\SpeedMarkets\\SpeedMarketsAMM.sol:58"
+            "src": "contracts/SpeedMarkets/SpeedMarketsAMM.sol:58"
           },
           {
             "contract": "SpeedMarketsAMM",
             "label": "maxBuyinAmount",
             "type": "t_uint256",
-            "src": "contracts\\SpeedMarkets\\SpeedMarketsAMM.sol:59"
+            "src": "contracts/SpeedMarkets/SpeedMarketsAMM.sol:59"
           },
           {
             "contract": "SpeedMarketsAMM",
             "label": "maxRiskPerAsset",
             "type": "t_mapping(t_bytes32,t_uint256)",
-            "src": "contracts\\SpeedMarkets\\SpeedMarketsAMM.sol:61"
+            "src": "contracts/SpeedMarkets/SpeedMarketsAMM.sol:61"
           },
           {
             "contract": "SpeedMarketsAMM",
             "label": "currentRiskPerAsset",
             "type": "t_mapping(t_bytes32,t_uint256)",
-            "src": "contracts\\SpeedMarkets\\SpeedMarketsAMM.sol:62"
+            "src": "contracts/SpeedMarkets/SpeedMarketsAMM.sol:62"
           },
           {
             "contract": "SpeedMarketsAMM",
             "label": "assetToPythId",
             "type": "t_mapping(t_bytes32,t_bytes32)",
-            "src": "contracts\\SpeedMarkets\\SpeedMarketsAMM.sol:64"
+            "src": "contracts/SpeedMarkets/SpeedMarketsAMM.sol:64"
           },
           {
             "contract": "SpeedMarketsAMM",
             "label": "pyth",
-            "type": "t_contract(IPyth)12196",
-            "src": "contracts\\SpeedMarkets\\SpeedMarketsAMM.sol:66"
+            "type": "t_contract(IPyth)1502",
+            "src": "contracts/SpeedMarkets/SpeedMarketsAMM.sol:66"
           },
           {
             "contract": "SpeedMarketsAMM",
             "label": "maximumPriceDelay",
             "type": "t_uint64",
-            "src": "contracts\\SpeedMarkets\\SpeedMarketsAMM.sol:68"
+            "src": "contracts/SpeedMarkets/SpeedMarketsAMM.sol:68"
           },
           {
             "contract": "SpeedMarketsAMM",
             "label": "stakingThales",
-            "type": "t_contract(IStakingThales)110874",
-            "src": "contracts\\SpeedMarkets\\SpeedMarketsAMM.sol:70"
+            "type": "t_contract(IStakingThales)7089",
+            "src": "contracts/SpeedMarkets/SpeedMarketsAMM.sol:70"
           },
           {
             "contract": "SpeedMarketsAMM",
             "label": "_activeMarketsPerUser",
-            "type": "t_mapping(t_address,t_struct(AddressSet)117174_storage)",
-            "src": "contracts\\SpeedMarkets\\SpeedMarketsAMM.sol:72"
+            "type": "t_mapping(t_address,t_struct(AddressSet)7099_storage)",
+            "src": "contracts/SpeedMarkets/SpeedMarketsAMM.sol:72"
           },
           {
             "contract": "SpeedMarketsAMM",
             "label": "_maturedMarketsPerUser",
-            "type": "t_mapping(t_address,t_struct(AddressSet)117174_storage)",
-            "src": "contracts\\SpeedMarkets\\SpeedMarketsAMM.sol:73"
+            "type": "t_mapping(t_address,t_struct(AddressSet)7099_storage)",
+            "src": "contracts/SpeedMarkets/SpeedMarketsAMM.sol:73"
           },
           {
             "contract": "SpeedMarketsAMM",
             "label": "whitelistedAddresses",
             "type": "t_mapping(t_address,t_bool)",
-            "src": "contracts\\SpeedMarkets\\SpeedMarketsAMM.sol:75"
+            "src": "contracts/SpeedMarkets/SpeedMarketsAMM.sol:75"
           },
           {
             "contract": "SpeedMarketsAMM",
             "label": "multiCollateralOnOffRamp",
-            "type": "t_contract(IMultiCollateralOnOffRamp)108801",
-            "src": "contracts\\SpeedMarkets\\SpeedMarketsAMM.sol:76"
+            "type": "t_contract(IMultiCollateralOnOffRamp)6778",
+            "src": "contracts/SpeedMarkets/SpeedMarketsAMM.sol:76"
           },
           {
             "contract": "SpeedMarketsAMM",
             "label": "multicollateralEnabled",
             "type": "t_bool",
-            "src": "contracts\\SpeedMarkets\\SpeedMarketsAMM.sol:77"
+            "src": "contracts/SpeedMarkets/SpeedMarketsAMM.sol:77"
           },
           {
             "contract": "SpeedMarketsAMM",
             "label": "maxRiskPerAssetAndDirection",
-            "type": "t_mapping(t_bytes32,t_mapping(t_enum(Direction)47000,t_uint256))",
-            "src": "contracts\\SpeedMarkets\\SpeedMarketsAMM.sol:79"
+            "type": "t_mapping(t_bytes32,t_mapping(t_enum(Direction)3855,t_uint256))",
+            "src": "contracts/SpeedMarkets/SpeedMarketsAMM.sol:79"
           },
           {
             "contract": "SpeedMarketsAMM",
             "label": "currentRiskPerAssetAndDirection",
-            "type": "t_mapping(t_bytes32,t_mapping(t_enum(Direction)47000,t_uint256))",
-            "src": "contracts\\SpeedMarkets\\SpeedMarketsAMM.sol:80"
+            "type": "t_mapping(t_bytes32,t_mapping(t_enum(Direction)3855,t_uint256))",
+            "src": "contracts/SpeedMarkets/SpeedMarketsAMM.sol:80"
           },
           {
             "contract": "SpeedMarketsAMM",
             "label": "maximumPriceDelayForResolving",
             "type": "t_uint64",
-            "src": "contracts\\SpeedMarkets\\SpeedMarketsAMM.sol:82"
+            "src": "contracts/SpeedMarkets/SpeedMarketsAMM.sol:82"
           },
           {
             "contract": "SpeedMarketsAMM",
             "label": "marketHasCreatedAtAttribute",
             "type": "t_mapping(t_address,t_bool)",
-            "src": "contracts\\SpeedMarkets\\SpeedMarketsAMM.sol:84"
+            "src": "contracts/SpeedMarkets/SpeedMarketsAMM.sol:84"
           },
           {
             "contract": "SpeedMarketsAMM",
             "label": "referrals",
             "type": "t_address",
-            "src": "contracts\\SpeedMarkets\\SpeedMarketsAMM.sol:86"
+            "src": "contracts/SpeedMarkets/SpeedMarketsAMM.sol:86"
           },
           {
             "contract": "SpeedMarketsAMM",
             "label": "timeThresholdsForFees",
             "type": "t_array(t_uint256)dyn_storage",
-            "src": "contracts\\SpeedMarkets\\SpeedMarketsAMM.sol:88"
+            "src": "contracts/SpeedMarkets/SpeedMarketsAMM.sol:88"
           },
           {
             "contract": "SpeedMarketsAMM",
             "label": "lpFees",
             "type": "t_array(t_uint256)dyn_storage",
-            "src": "contracts\\SpeedMarkets\\SpeedMarketsAMM.sol:89"
+            "src": "contracts/SpeedMarkets/SpeedMarketsAMM.sol:89"
           },
           {
             "contract": "SpeedMarketsAMM",
             "label": "speedMarketsAMMUtils",
-            "type": "t_contract(SpeedMarketsAMMUtils)54479",
-            "src": "contracts\\SpeedMarkets\\SpeedMarketsAMM.sol:91"
+            "type": "t_contract(SpeedMarketsAMMUtils)6540",
+            "src": "contracts/SpeedMarkets/SpeedMarketsAMM.sol:91"
           },
           {
             "contract": "SpeedMarketsAMM",
             "label": "marketHasFeeAttribute",
             "type": "t_mapping(t_address,t_bool)",
-            "src": "contracts\\SpeedMarkets\\SpeedMarketsAMM.sol:93"
+            "src": "contracts/SpeedMarkets/SpeedMarketsAMM.sol:93"
           },
           {
             "contract": "SpeedMarketsAMM",
             "label": "addressManager",
-            "type": "t_contract(IAddressManager)107980",
-            "src": "contracts\\SpeedMarkets\\SpeedMarketsAMM.sol:96"
+            "type": "t_contract(IAddressManager)6615",
+            "src": "contracts/SpeedMarkets/SpeedMarketsAMM.sol:96"
           },
           {
             "contract": "SpeedMarketsAMM",
             "label": "maxSkewImpact",
             "type": "t_uint256",
-            "src": "contracts\\SpeedMarkets\\SpeedMarketsAMM.sol:98"
+            "src": "contracts/SpeedMarkets/SpeedMarketsAMM.sol:98"
           },
           {
             "contract": "SpeedMarketsAMM",
             "label": "skewSlippage",
             "type": "t_uint256",
-            "src": "contracts\\SpeedMarkets\\SpeedMarketsAMM.sol:99"
+            "src": "contracts/SpeedMarkets/SpeedMarketsAMM.sol:99"
           }
         ],
         "types": {
-          "t_struct(AddressSet)117174_storage": {
+          "t_struct(AddressSet)7099_storage": {
             "label": "struct AddressSetLib.AddressSet",
             "members": [
               {
@@ -126072,7 +126092,7 @@
           "t_uint256": {
             "label": "uint256"
           },
-          "t_contract(IERC20Upgradeable)8368": {
+          "t_contract(IERC20Upgradeable)470": {
             "label": "contract IERC20Upgradeable"
           },
           "t_mapping(t_bytes32,t_bool)": {
@@ -126090,31 +126110,31 @@
           "t_mapping(t_bytes32,t_bytes32)": {
             "label": "mapping(bytes32 => bytes32)"
           },
-          "t_contract(IPyth)12196": {
+          "t_contract(IPyth)1502": {
             "label": "contract IPyth"
           },
           "t_uint64": {
             "label": "uint64"
           },
-          "t_contract(IStakingThales)110874": {
+          "t_contract(IStakingThales)7089": {
             "label": "contract IStakingThales"
           },
-          "t_mapping(t_address,t_struct(AddressSet)117174_storage)": {
+          "t_mapping(t_address,t_struct(AddressSet)7099_storage)": {
             "label": "mapping(address => struct AddressSetLib.AddressSet)"
           },
           "t_mapping(t_address,t_bool)": {
             "label": "mapping(address => bool)"
           },
-          "t_contract(IMultiCollateralOnOffRamp)108801": {
+          "t_contract(IMultiCollateralOnOffRamp)6778": {
             "label": "contract IMultiCollateralOnOffRamp"
           },
-          "t_mapping(t_bytes32,t_mapping(t_enum(Direction)47000,t_uint256))": {
+          "t_mapping(t_bytes32,t_mapping(t_enum(Direction)3855,t_uint256))": {
             "label": "mapping(bytes32 => mapping(enum SpeedMarket.Direction => uint256))"
           },
-          "t_mapping(t_enum(Direction)47000,t_uint256)": {
+          "t_mapping(t_enum(Direction)3855,t_uint256)": {
             "label": "mapping(enum SpeedMarket.Direction => uint256)"
           },
-          "t_enum(Direction)47000": {
+          "t_enum(Direction)3855": {
             "label": "enum SpeedMarket.Direction",
             "members": [
               "Up",
@@ -126124,10 +126144,10 @@
           "t_array(t_uint256)dyn_storage": {
             "label": "uint256[]"
           },
-          "t_contract(SpeedMarketsAMMUtils)54479": {
+          "t_contract(SpeedMarketsAMMUtils)6540": {
             "label": "contract SpeedMarketsAMMUtils"
           },
-          "t_contract(IAddressManager)107980": {
+          "t_contract(IAddressManager)6615": {
             "label": "contract IAddressManager"
           }
         }
@@ -126369,182 +126389,182 @@
             "contract": "Initializable",
             "label": "_initialized",
             "type": "t_bool",
-            "src": "@openzeppelin\\contracts-upgradeable\\proxy\\utils\\Initializable.sol:39"
+            "src": "@openzeppelin/contracts-upgradeable/proxy/utils/Initializable.sol:39"
           },
           {
             "contract": "Initializable",
             "label": "_initializing",
             "type": "t_bool",
-            "src": "@openzeppelin\\contracts-upgradeable\\proxy\\utils\\Initializable.sol:44"
+            "src": "@openzeppelin/contracts-upgradeable/proxy/utils/Initializable.sol:44"
           },
           {
             "contract": "ProxyOwned",
             "label": "owner",
             "type": "t_address",
-            "src": "contracts\\utils\\proxy\\solidity-0.8.0\\ProxyOwned.sol:7"
+            "src": "contracts/utils/proxy/solidity-0.8.0/ProxyOwned.sol:7"
           },
           {
             "contract": "ProxyOwned",
             "label": "nominatedOwner",
             "type": "t_address",
-            "src": "contracts\\utils\\proxy\\solidity-0.8.0\\ProxyOwned.sol:8"
+            "src": "contracts/utils/proxy/solidity-0.8.0/ProxyOwned.sol:8"
           },
           {
             "contract": "ProxyOwned",
             "label": "_initialized",
             "type": "t_bool",
-            "src": "contracts\\utils\\proxy\\solidity-0.8.0\\ProxyOwned.sol:9"
+            "src": "contracts/utils/proxy/solidity-0.8.0/ProxyOwned.sol:9"
           },
           {
             "contract": "ProxyOwned",
             "label": "_transferredAtInit",
             "type": "t_bool",
-            "src": "contracts\\utils\\proxy\\solidity-0.8.0\\ProxyOwned.sol:10"
+            "src": "contracts/utils/proxy/solidity-0.8.0/ProxyOwned.sol:10"
           },
           {
             "contract": "ProxyPausable",
             "label": "lastPauseTime",
             "type": "t_uint256",
-            "src": "contracts\\utils\\proxy\\solidity-0.8.0\\ProxyPausable.sol:11"
+            "src": "contracts/utils/proxy/solidity-0.8.0/ProxyPausable.sol:11"
           },
           {
             "contract": "ProxyPausable",
             "label": "paused",
             "type": "t_bool",
-            "src": "contracts\\utils\\proxy\\solidity-0.8.0\\ProxyPausable.sol:12"
+            "src": "contracts/utils/proxy/solidity-0.8.0/ProxyPausable.sol:12"
           },
           {
             "contract": "ProxyReentrancyGuard",
             "label": "_guardCounter",
             "type": "t_uint256",
-            "src": "contracts\\utils\\proxy\\solidity-0.8.0\\ProxyReentrancyGuard.sol:19"
+            "src": "contracts/utils/proxy/solidity-0.8.0/ProxyReentrancyGuard.sol:19"
           },
           {
             "contract": "ProxyReentrancyGuard",
             "label": "_initialized",
             "type": "t_bool",
-            "src": "contracts\\utils\\proxy\\solidity-0.8.0\\ProxyReentrancyGuard.sol:20"
+            "src": "contracts/utils/proxy/solidity-0.8.0/ProxyReentrancyGuard.sol:20"
           },
           {
             "contract": "ChainedSpeedMarketsAMM",
             "label": "sUSD",
-            "type": "t_contract(IERC20Upgradeable)8368",
-            "src": "contracts\\SpeedMarkets\\ChainedSpeedMarketsAMM.sol:41"
+            "type": "t_contract(IERC20Upgradeable)470",
+            "src": "contracts/SpeedMarkets/ChainedSpeedMarketsAMM.sol:41"
           },
           {
             "contract": "ChainedSpeedMarketsAMM",
             "label": "_activeMarkets",
-            "type": "t_struct(AddressSet)117178_storage",
-            "src": "contracts\\SpeedMarkets\\ChainedSpeedMarketsAMM.sol:43"
+            "type": "t_struct(AddressSet)7099_storage",
+            "src": "contracts/SpeedMarkets/ChainedSpeedMarketsAMM.sol:43"
           },
           {
             "contract": "ChainedSpeedMarketsAMM",
             "label": "_maturedMarkets",
-            "type": "t_struct(AddressSet)117178_storage",
-            "src": "contracts\\SpeedMarkets\\ChainedSpeedMarketsAMM.sol:44"
+            "type": "t_struct(AddressSet)7099_storage",
+            "src": "contracts/SpeedMarkets/ChainedSpeedMarketsAMM.sol:44"
           },
           {
             "contract": "ChainedSpeedMarketsAMM",
             "label": "_activeMarketsPerUser",
-            "type": "t_mapping(t_address,t_struct(AddressSet)117178_storage)",
-            "src": "contracts\\SpeedMarkets\\ChainedSpeedMarketsAMM.sol:46"
+            "type": "t_mapping(t_address,t_struct(AddressSet)7099_storage)",
+            "src": "contracts/SpeedMarkets/ChainedSpeedMarketsAMM.sol:46"
           },
           {
             "contract": "ChainedSpeedMarketsAMM",
             "label": "_maturedMarketsPerUser",
-            "type": "t_mapping(t_address,t_struct(AddressSet)117178_storage)",
-            "src": "contracts\\SpeedMarkets\\ChainedSpeedMarketsAMM.sol:47"
+            "type": "t_mapping(t_address,t_struct(AddressSet)7099_storage)",
+            "src": "contracts/SpeedMarkets/ChainedSpeedMarketsAMM.sol:47"
           },
           {
             "contract": "ChainedSpeedMarketsAMM",
             "label": "minChainedMarkets",
             "type": "t_uint256",
-            "src": "contracts\\SpeedMarkets\\ChainedSpeedMarketsAMM.sol:49"
+            "src": "contracts/SpeedMarkets/ChainedSpeedMarketsAMM.sol:49"
           },
           {
             "contract": "ChainedSpeedMarketsAMM",
             "label": "maxChainedMarkets",
             "type": "t_uint256",
-            "src": "contracts\\SpeedMarkets\\ChainedSpeedMarketsAMM.sol:50"
+            "src": "contracts/SpeedMarkets/ChainedSpeedMarketsAMM.sol:50"
           },
           {
             "contract": "ChainedSpeedMarketsAMM",
             "label": "minTimeFrame",
             "type": "t_uint64",
-            "src": "contracts\\SpeedMarkets\\ChainedSpeedMarketsAMM.sol:52"
+            "src": "contracts/SpeedMarkets/ChainedSpeedMarketsAMM.sol:52"
           },
           {
             "contract": "ChainedSpeedMarketsAMM",
             "label": "maxTimeFrame",
             "type": "t_uint64",
-            "src": "contracts\\SpeedMarkets\\ChainedSpeedMarketsAMM.sol:53"
+            "src": "contracts/SpeedMarkets/ChainedSpeedMarketsAMM.sol:53"
           },
           {
             "contract": "ChainedSpeedMarketsAMM",
             "label": "minBuyinAmount",
             "type": "t_uint256",
-            "src": "contracts\\SpeedMarkets\\ChainedSpeedMarketsAMM.sol:55"
+            "src": "contracts/SpeedMarkets/ChainedSpeedMarketsAMM.sol:55"
           },
           {
             "contract": "ChainedSpeedMarketsAMM",
             "label": "maxBuyinAmount",
             "type": "t_uint256",
-            "src": "contracts\\SpeedMarkets\\ChainedSpeedMarketsAMM.sol:56"
+            "src": "contracts/SpeedMarkets/ChainedSpeedMarketsAMM.sol:56"
           },
           {
             "contract": "ChainedSpeedMarketsAMM",
             "label": "maxProfitPerIndividualMarket",
             "type": "t_uint256",
-            "src": "contracts\\SpeedMarkets\\ChainedSpeedMarketsAMM.sol:58"
+            "src": "contracts/SpeedMarkets/ChainedSpeedMarketsAMM.sol:58"
           },
           {
             "contract": "ChainedSpeedMarketsAMM",
             "label": "payoutMultiplier",
             "type": "t_uint256",
-            "src": "contracts\\SpeedMarkets\\ChainedSpeedMarketsAMM.sol:60"
+            "src": "contracts/SpeedMarkets/ChainedSpeedMarketsAMM.sol:60"
           },
           {
             "contract": "ChainedSpeedMarketsAMM",
             "label": "maxRisk",
             "type": "t_uint256",
-            "src": "contracts\\SpeedMarkets\\ChainedSpeedMarketsAMM.sol:62"
+            "src": "contracts/SpeedMarkets/ChainedSpeedMarketsAMM.sol:62"
           },
           {
             "contract": "ChainedSpeedMarketsAMM",
             "label": "currentRisk",
             "type": "t_uint256",
-            "src": "contracts\\SpeedMarkets\\ChainedSpeedMarketsAMM.sol:63"
+            "src": "contracts/SpeedMarkets/ChainedSpeedMarketsAMM.sol:63"
           },
           {
             "contract": "ChainedSpeedMarketsAMM",
             "label": "chainedSpeedMarketMastercopy",
             "type": "t_address",
-            "src": "contracts\\SpeedMarkets\\ChainedSpeedMarketsAMM.sol:65"
+            "src": "contracts/SpeedMarkets/ChainedSpeedMarketsAMM.sol:65"
           },
           {
             "contract": "ChainedSpeedMarketsAMM",
             "label": "multicollateralEnabled",
             "type": "t_bool",
-            "src": "contracts\\SpeedMarkets\\ChainedSpeedMarketsAMM.sol:67"
+            "src": "contracts/SpeedMarkets/ChainedSpeedMarketsAMM.sol:67"
           },
           {
             "contract": "ChainedSpeedMarketsAMM",
             "label": "addressManager",
-            "type": "t_contract(IAddressManager)107984",
-            "src": "contracts\\SpeedMarkets\\ChainedSpeedMarketsAMM.sol:70"
+            "type": "t_contract(IAddressManager)6615",
+            "src": "contracts/SpeedMarkets/ChainedSpeedMarketsAMM.sol:70"
           },
           {
             "contract": "ChainedSpeedMarketsAMM",
             "label": "payoutMultipliers",
             "type": "t_array(t_uint256)dyn_storage",
-            "src": "contracts\\SpeedMarkets\\ChainedSpeedMarketsAMM.sol:74"
+            "src": "contracts/SpeedMarkets/ChainedSpeedMarketsAMM.sol:74"
           }
         ],
         "types": {
-          "t_contract(IERC20Upgradeable)8368": {
+          "t_contract(IERC20Upgradeable)470": {
             "label": "contract IERC20Upgradeable"
           },
-          "t_struct(AddressSet)117178_storage": {
+          "t_struct(AddressSet)7099_storage": {
             "label": "struct AddressSetLib.AddressSet",
             "members": [
               {
@@ -126569,7 +126589,7 @@
           "t_uint256": {
             "label": "uint256"
           },
-          "t_mapping(t_address,t_struct(AddressSet)117178_storage)": {
+          "t_mapping(t_address,t_struct(AddressSet)7099_storage)": {
             "label": "mapping(address => struct AddressSetLib.AddressSet)"
           },
           "t_uint64": {
@@ -126578,7 +126598,7 @@
           "t_bool": {
             "label": "bool"
           },
-          "t_contract(IAddressManager)107984": {
+          "t_contract(IAddressManager)6615": {
             "label": "contract IAddressManager"
           },
           "t_array(t_uint256)dyn_storage": {
@@ -128598,6 +128618,960 @@
           },
           "t_uint256": {
             "label": "uint256"
+          }
+        }
+      }
+    },
+    "586bd985aa746e6738824c6b31545a489e9dbc7cd63fba9ae09ff544c69826f5": {
+      "address": "0x9F14ED1fD19b102AFD873690031266fACfB34288",
+      "txHash": "0x499ca7f9d2b3061a64214bc1c33df051e38963d849686c9fe86ecdb5f52af4bc",
+      "layout": {
+        "storage": [
+          {
+            "contract": "Initializable",
+            "label": "_initialized",
+            "type": "t_bool",
+            "src": "@openzeppelin/contracts-upgradeable/proxy/utils/Initializable.sol:39"
+          },
+          {
+            "contract": "Initializable",
+            "label": "_initializing",
+            "type": "t_bool",
+            "src": "@openzeppelin/contracts-upgradeable/proxy/utils/Initializable.sol:44"
+          },
+          {
+            "contract": "ProxyOwned",
+            "label": "owner",
+            "type": "t_address",
+            "src": "contracts/utils/proxy/solidity-0.8.0/ProxyOwned.sol:7"
+          },
+          {
+            "contract": "ProxyOwned",
+            "label": "nominatedOwner",
+            "type": "t_address",
+            "src": "contracts/utils/proxy/solidity-0.8.0/ProxyOwned.sol:8"
+          },
+          {
+            "contract": "ProxyOwned",
+            "label": "_initialized",
+            "type": "t_bool",
+            "src": "contracts/utils/proxy/solidity-0.8.0/ProxyOwned.sol:9"
+          },
+          {
+            "contract": "ProxyOwned",
+            "label": "_transferredAtInit",
+            "type": "t_bool",
+            "src": "contracts/utils/proxy/solidity-0.8.0/ProxyOwned.sol:10"
+          },
+          {
+            "contract": "ProxyPausable",
+            "label": "lastPauseTime",
+            "type": "t_uint256",
+            "src": "contracts/utils/proxy/solidity-0.8.0/ProxyPausable.sol:11"
+          },
+          {
+            "contract": "ProxyPausable",
+            "label": "paused",
+            "type": "t_bool",
+            "src": "contracts/utils/proxy/solidity-0.8.0/ProxyPausable.sol:12"
+          },
+          {
+            "contract": "SpeedMarketsAMMUtils",
+            "label": "addressManager",
+            "type": "t_contract(IAddressManager)4636",
+            "src": "contracts/SpeedMarkets/SpeedMarketsAMMUtils.sol:27"
+          },
+          {
+            "contract": "SpeedMarketsAMMUtils",
+            "label": "collateralKey",
+            "type": "t_mapping(t_address,t_bytes32)",
+            "src": "contracts/SpeedMarkets/SpeedMarketsAMMUtils.sol:30"
+          }
+        ],
+        "types": {
+          "t_contract(IAddressManager)4636": {
+            "label": "contract IAddressManager"
+          },
+          "t_mapping(t_address,t_bytes32)": {
+            "label": "mapping(address => bytes32)"
+          },
+          "t_address": {
+            "label": "address"
+          },
+          "t_bytes32": {
+            "label": "bytes32"
+          },
+          "t_uint256": {
+            "label": "uint256"
+          },
+          "t_bool": {
+            "label": "bool"
+          }
+        }
+      }
+    },
+    "b4d9c6ff417f307c4bafa9e580ae964adc01e615a7db7c6437c798e03d51449b": {
+      "address": "0x4407c597fBeD351DFCCa5033aF8FA1B321b5319D",
+      "txHash": "0x40a3508c6edd8c529b99623b6c2943bafc658b893eb7396c98b2fda2440e531e",
+      "layout": {
+        "storage": [
+          {
+            "contract": "Initializable",
+            "label": "_initialized",
+            "type": "t_bool",
+            "src": "@openzeppelin\\contracts-upgradeable\\proxy\\utils\\Initializable.sol:39"
+          },
+          {
+            "contract": "Initializable",
+            "label": "_initializing",
+            "type": "t_bool",
+            "src": "@openzeppelin\\contracts-upgradeable\\proxy\\utils\\Initializable.sol:44"
+          },
+          {
+            "contract": "ProxyOwned",
+            "label": "owner",
+            "type": "t_address",
+            "src": "contracts\\utils\\proxy\\solidity-0.8.0\\ProxyOwned.sol:7"
+          },
+          {
+            "contract": "ProxyOwned",
+            "label": "nominatedOwner",
+            "type": "t_address",
+            "src": "contracts\\utils\\proxy\\solidity-0.8.0\\ProxyOwned.sol:8"
+          },
+          {
+            "contract": "ProxyOwned",
+            "label": "_initialized",
+            "type": "t_bool",
+            "src": "contracts\\utils\\proxy\\solidity-0.8.0\\ProxyOwned.sol:9"
+          },
+          {
+            "contract": "ProxyOwned",
+            "label": "_transferredAtInit",
+            "type": "t_bool",
+            "src": "contracts\\utils\\proxy\\solidity-0.8.0\\ProxyOwned.sol:10"
+          },
+          {
+            "contract": "ProxyPausable",
+            "label": "lastPauseTime",
+            "type": "t_uint256",
+            "src": "contracts\\utils\\proxy\\solidity-0.8.0\\ProxyPausable.sol:11"
+          },
+          {
+            "contract": "ProxyPausable",
+            "label": "paused",
+            "type": "t_bool",
+            "src": "contracts\\utils\\proxy\\solidity-0.8.0\\ProxyPausable.sol:12"
+          },
+          {
+            "contract": "ProxyReentrancyGuard",
+            "label": "_guardCounter",
+            "type": "t_uint256",
+            "src": "contracts\\utils\\proxy\\solidity-0.8.0\\ProxyReentrancyGuard.sol:19"
+          },
+          {
+            "contract": "ProxyReentrancyGuard",
+            "label": "_initialized",
+            "type": "t_bool",
+            "src": "contracts\\utils\\proxy\\solidity-0.8.0\\ProxyReentrancyGuard.sol:20"
+          },
+          {
+            "contract": "SpeedMarketsAMMResolver",
+            "label": "addressManager",
+            "type": "t_contract(IAddressManager)110542",
+            "src": "contracts\\SpeedMarkets\\SpeedMarketsAMMResolver.sol:43"
+          },
+          {
+            "contract": "SpeedMarketsAMMResolver",
+            "label": "speedMarketsAMM",
+            "type": "t_contract(ISpeedMarketsAMM)112587",
+            "src": "contracts\\SpeedMarkets\\SpeedMarketsAMMResolver.sol:44"
+          },
+          {
+            "contract": "SpeedMarketsAMMResolver",
+            "label": "chainedSpeedMarketsAMM",
+            "type": "t_contract(IChainedSpeedMarketsAMM)110675",
+            "src": "contracts\\SpeedMarkets\\SpeedMarketsAMMResolver.sol:45"
+          }
+        ],
+        "types": {
+          "t_contract(IAddressManager)110542": {
+            "label": "contract IAddressManager"
+          },
+          "t_contract(ISpeedMarketsAMM)112587": {
+            "label": "contract ISpeedMarketsAMM"
+          },
+          "t_contract(IChainedSpeedMarketsAMM)110675": {
+            "label": "contract IChainedSpeedMarketsAMM"
+          },
+          "t_uint256": {
+            "label": "uint256"
+          },
+          "t_bool": {
+            "label": "bool"
+          },
+          "t_address": {
+            "label": "address"
+          }
+        }
+      }
+    },
+    "8112a83e40d0a9d961bb4cc93c6c8d1b3f04540e9838df4269f9d773fd1f7538": {
+      "address": "0xAfF935c7172E9716bEd9D8db0111d37D7A70985a",
+      "txHash": "0xc9e1c98f9efe24ae029b6d1d80f244a58e1da1fc7dc2e31d727d0d5db2cb7421",
+      "layout": {
+        "storage": [
+          {
+            "contract": "Initializable",
+            "label": "_initialized",
+            "type": "t_bool",
+            "src": "@openzeppelin/contracts-upgradeable/proxy/utils/Initializable.sol:39"
+          },
+          {
+            "contract": "Initializable",
+            "label": "_initializing",
+            "type": "t_bool",
+            "src": "@openzeppelin/contracts-upgradeable/proxy/utils/Initializable.sol:44"
+          },
+          {
+            "contract": "ProxyOwned",
+            "label": "owner",
+            "type": "t_address",
+            "src": "contracts/utils/proxy/solidity-0.8.0/ProxyOwned.sol:7"
+          },
+          {
+            "contract": "ProxyOwned",
+            "label": "nominatedOwner",
+            "type": "t_address",
+            "src": "contracts/utils/proxy/solidity-0.8.0/ProxyOwned.sol:8"
+          },
+          {
+            "contract": "ProxyOwned",
+            "label": "_initialized",
+            "type": "t_bool",
+            "src": "contracts/utils/proxy/solidity-0.8.0/ProxyOwned.sol:9"
+          },
+          {
+            "contract": "ProxyOwned",
+            "label": "_transferredAtInit",
+            "type": "t_bool",
+            "src": "contracts/utils/proxy/solidity-0.8.0/ProxyOwned.sol:10"
+          },
+          {
+            "contract": "ProxyPausable",
+            "label": "lastPauseTime",
+            "type": "t_uint256",
+            "src": "contracts/utils/proxy/solidity-0.8.0/ProxyPausable.sol:11"
+          },
+          {
+            "contract": "ProxyPausable",
+            "label": "paused",
+            "type": "t_bool",
+            "src": "contracts/utils/proxy/solidity-0.8.0/ProxyPausable.sol:12"
+          },
+          {
+            "contract": "ProxyReentrancyGuard",
+            "label": "_guardCounter",
+            "type": "t_uint256",
+            "src": "contracts/utils/proxy/solidity-0.8.0/ProxyReentrancyGuard.sol:19"
+          },
+          {
+            "contract": "ProxyReentrancyGuard",
+            "label": "_initialized",
+            "type": "t_bool",
+            "src": "contracts/utils/proxy/solidity-0.8.0/ProxyReentrancyGuard.sol:20"
+          },
+          {
+            "contract": "SpeedMarketsAMM",
+            "label": "_activeMarkets",
+            "type": "t_struct(AddressSet)119927_storage",
+            "src": "contracts/SpeedMarkets/SpeedMarketsAMM.sol:38"
+          },
+          {
+            "contract": "SpeedMarketsAMM",
+            "label": "_maturedMarkets",
+            "type": "t_struct(AddressSet)119927_storage",
+            "src": "contracts/SpeedMarkets/SpeedMarketsAMM.sol:39"
+          },
+          {
+            "contract": "SpeedMarketsAMM",
+            "label": "sUSD",
+            "type": "t_contract(IERC20Upgradeable)8368",
+            "src": "contracts/SpeedMarkets/SpeedMarketsAMM.sol:66"
+          },
+          {
+            "contract": "SpeedMarketsAMM",
+            "label": "speedMarketMastercopy",
+            "type": "t_address",
+            "src": "contracts/SpeedMarkets/SpeedMarketsAMM.sol:68"
+          },
+          {
+            "contract": "SpeedMarketsAMM",
+            "label": "safeBoxImpact",
+            "type": "t_uint256",
+            "src": "contracts/SpeedMarkets/SpeedMarketsAMM.sol:70"
+          },
+          {
+            "contract": "SpeedMarketsAMM",
+            "label": "lpFee",
+            "type": "t_uint256",
+            "src": "contracts/SpeedMarkets/SpeedMarketsAMM.sol:71"
+          },
+          {
+            "contract": "SpeedMarketsAMM",
+            "label": "safeBox",
+            "type": "t_address",
+            "src": "contracts/SpeedMarkets/SpeedMarketsAMM.sol:73"
+          },
+          {
+            "contract": "SpeedMarketsAMM",
+            "label": "supportedAsset",
+            "type": "t_mapping(t_bytes32,t_bool)",
+            "src": "contracts/SpeedMarkets/SpeedMarketsAMM.sol:75"
+          },
+          {
+            "contract": "SpeedMarketsAMM",
+            "label": "minimalTimeToMaturity",
+            "type": "t_uint256",
+            "src": "contracts/SpeedMarkets/SpeedMarketsAMM.sol:77"
+          },
+          {
+            "contract": "SpeedMarketsAMM",
+            "label": "maximalTimeToMaturity",
+            "type": "t_uint256",
+            "src": "contracts/SpeedMarkets/SpeedMarketsAMM.sol:78"
+          },
+          {
+            "contract": "SpeedMarketsAMM",
+            "label": "minBuyinAmount",
+            "type": "t_uint256",
+            "src": "contracts/SpeedMarkets/SpeedMarketsAMM.sol:80"
+          },
+          {
+            "contract": "SpeedMarketsAMM",
+            "label": "maxBuyinAmount",
+            "type": "t_uint256",
+            "src": "contracts/SpeedMarkets/SpeedMarketsAMM.sol:81"
+          },
+          {
+            "contract": "SpeedMarketsAMM",
+            "label": "maxRiskPerAsset",
+            "type": "t_mapping(t_bytes32,t_uint256)",
+            "src": "contracts/SpeedMarkets/SpeedMarketsAMM.sol:83"
+          },
+          {
+            "contract": "SpeedMarketsAMM",
+            "label": "currentRiskPerAsset",
+            "type": "t_mapping(t_bytes32,t_uint256)",
+            "src": "contracts/SpeedMarkets/SpeedMarketsAMM.sol:84"
+          },
+          {
+            "contract": "SpeedMarketsAMM",
+            "label": "assetToPythId",
+            "type": "t_mapping(t_bytes32,t_bytes32)",
+            "src": "contracts/SpeedMarkets/SpeedMarketsAMM.sol:86"
+          },
+          {
+            "contract": "SpeedMarketsAMM",
+            "label": "pyth",
+            "type": "t_contract(IPyth)12196",
+            "src": "contracts/SpeedMarkets/SpeedMarketsAMM.sol:88"
+          },
+          {
+            "contract": "SpeedMarketsAMM",
+            "label": "maximumPriceDelay",
+            "type": "t_uint64",
+            "src": "contracts/SpeedMarkets/SpeedMarketsAMM.sol:90"
+          },
+          {
+            "contract": "SpeedMarketsAMM",
+            "label": "stakingThales",
+            "type": "t_contract(IStakingThales)113570",
+            "src": "contracts/SpeedMarkets/SpeedMarketsAMM.sol:92"
+          },
+          {
+            "contract": "SpeedMarketsAMM",
+            "label": "_activeMarketsPerUser",
+            "type": "t_mapping(t_address,t_struct(AddressSet)119927_storage)",
+            "src": "contracts/SpeedMarkets/SpeedMarketsAMM.sol:94"
+          },
+          {
+            "contract": "SpeedMarketsAMM",
+            "label": "_maturedMarketsPerUser",
+            "type": "t_mapping(t_address,t_struct(AddressSet)119927_storage)",
+            "src": "contracts/SpeedMarkets/SpeedMarketsAMM.sol:95"
+          },
+          {
+            "contract": "SpeedMarketsAMM",
+            "label": "whitelistedAddresses",
+            "type": "t_mapping(t_address,t_bool)",
+            "src": "contracts/SpeedMarkets/SpeedMarketsAMM.sol:97"
+          },
+          {
+            "contract": "SpeedMarketsAMM",
+            "label": "multiCollateralOnOffRamp",
+            "type": "t_contract(IMultiCollateralOnOffRamp)111392",
+            "src": "contracts/SpeedMarkets/SpeedMarketsAMM.sol:98"
+          },
+          {
+            "contract": "SpeedMarketsAMM",
+            "label": "multicollateralEnabled",
+            "type": "t_bool",
+            "src": "contracts/SpeedMarkets/SpeedMarketsAMM.sol:99"
+          },
+          {
+            "contract": "SpeedMarketsAMM",
+            "label": "maxRiskPerAssetAndDirection",
+            "type": "t_mapping(t_bytes32,t_mapping(t_enum(Direction)47753,t_uint256))",
+            "src": "contracts/SpeedMarkets/SpeedMarketsAMM.sol:101"
+          },
+          {
+            "contract": "SpeedMarketsAMM",
+            "label": "currentRiskPerAssetAndDirection",
+            "type": "t_mapping(t_bytes32,t_mapping(t_enum(Direction)47753,t_uint256))",
+            "src": "contracts/SpeedMarkets/SpeedMarketsAMM.sol:102"
+          },
+          {
+            "contract": "SpeedMarketsAMM",
+            "label": "maximumPriceDelayForResolving",
+            "type": "t_uint64",
+            "src": "contracts/SpeedMarkets/SpeedMarketsAMM.sol:104"
+          },
+          {
+            "contract": "SpeedMarketsAMM",
+            "label": "marketHasCreatedAtAttribute",
+            "type": "t_mapping(t_address,t_bool)",
+            "src": "contracts/SpeedMarkets/SpeedMarketsAMM.sol:106"
+          },
+          {
+            "contract": "SpeedMarketsAMM",
+            "label": "referrals",
+            "type": "t_address",
+            "src": "contracts/SpeedMarkets/SpeedMarketsAMM.sol:108"
+          },
+          {
+            "contract": "SpeedMarketsAMM",
+            "label": "timeThresholdsForFees",
+            "type": "t_array(t_uint256)dyn_storage",
+            "src": "contracts/SpeedMarkets/SpeedMarketsAMM.sol:110"
+          },
+          {
+            "contract": "SpeedMarketsAMM",
+            "label": "lpFees",
+            "type": "t_array(t_uint256)dyn_storage",
+            "src": "contracts/SpeedMarkets/SpeedMarketsAMM.sol:111"
+          },
+          {
+            "contract": "SpeedMarketsAMM",
+            "label": "speedMarketsAMMUtils",
+            "type": "t_contract(ISpeedMarketsAMMUtils)112631",
+            "src": "contracts/SpeedMarkets/SpeedMarketsAMM.sol:113"
+          },
+          {
+            "contract": "SpeedMarketsAMM",
+            "label": "marketHasFeeAttribute",
+            "type": "t_mapping(t_address,t_bool)",
+            "src": "contracts/SpeedMarkets/SpeedMarketsAMM.sol:115"
+          },
+          {
+            "contract": "SpeedMarketsAMM",
+            "label": "addressManager",
+            "type": "t_contract(IAddressManager)110542",
+            "src": "contracts/SpeedMarkets/SpeedMarketsAMM.sol:118"
+          },
+          {
+            "contract": "SpeedMarketsAMM",
+            "label": "maxSkewImpact",
+            "type": "t_uint256",
+            "src": "contracts/SpeedMarkets/SpeedMarketsAMM.sol:120"
+          },
+          {
+            "contract": "SpeedMarketsAMM",
+            "label": "skewSlippage",
+            "type": "t_uint256",
+            "src": "contracts/SpeedMarkets/SpeedMarketsAMM.sol:121"
+          },
+          {
+            "contract": "SpeedMarketsAMM",
+            "label": "supportedNativeCollateral",
+            "type": "t_mapping(t_address,t_bool)",
+            "src": "contracts/SpeedMarkets/SpeedMarketsAMM.sol:123"
+          },
+          {
+            "contract": "SpeedMarketsAMM",
+            "label": "bonusPerCollateral",
+            "type": "t_mapping(t_address,t_uint256)",
+            "src": "contracts/SpeedMarkets/SpeedMarketsAMM.sol:126"
+          }
+        ],
+        "types": {
+          "t_struct(AddressSet)119927_storage": {
+            "label": "struct AddressSetLib.AddressSet",
+            "members": [
+              {
+                "label": "elements",
+                "type": "t_array(t_address)dyn_storage"
+              },
+              {
+                "label": "indices",
+                "type": "t_mapping(t_address,t_uint256)"
+              }
+            ]
+          },
+          "t_array(t_address)dyn_storage": {
+            "label": "address[]"
+          },
+          "t_address": {
+            "label": "address"
+          },
+          "t_mapping(t_address,t_uint256)": {
+            "label": "mapping(address => uint256)"
+          },
+          "t_uint256": {
+            "label": "uint256"
+          },
+          "t_contract(IERC20Upgradeable)8368": {
+            "label": "contract IERC20Upgradeable"
+          },
+          "t_mapping(t_bytes32,t_bool)": {
+            "label": "mapping(bytes32 => bool)"
+          },
+          "t_bytes32": {
+            "label": "bytes32"
+          },
+          "t_bool": {
+            "label": "bool"
+          },
+          "t_mapping(t_bytes32,t_uint256)": {
+            "label": "mapping(bytes32 => uint256)"
+          },
+          "t_mapping(t_bytes32,t_bytes32)": {
+            "label": "mapping(bytes32 => bytes32)"
+          },
+          "t_contract(IPyth)12196": {
+            "label": "contract IPyth"
+          },
+          "t_uint64": {
+            "label": "uint64"
+          },
+          "t_contract(IStakingThales)113570": {
+            "label": "contract IStakingThales"
+          },
+          "t_mapping(t_address,t_struct(AddressSet)119927_storage)": {
+            "label": "mapping(address => struct AddressSetLib.AddressSet)"
+          },
+          "t_mapping(t_address,t_bool)": {
+            "label": "mapping(address => bool)"
+          },
+          "t_contract(IMultiCollateralOnOffRamp)111392": {
+            "label": "contract IMultiCollateralOnOffRamp"
+          },
+          "t_mapping(t_bytes32,t_mapping(t_enum(Direction)47753,t_uint256))": {
+            "label": "mapping(bytes32 => mapping(enum SpeedMarket.Direction => uint256))"
+          },
+          "t_mapping(t_enum(Direction)47753,t_uint256)": {
+            "label": "mapping(enum SpeedMarket.Direction => uint256)"
+          },
+          "t_enum(Direction)47753": {
+            "label": "enum SpeedMarket.Direction",
+            "members": [
+              "Up",
+              "Down"
+            ]
+          },
+          "t_array(t_uint256)dyn_storage": {
+            "label": "uint256[]"
+          },
+          "t_contract(ISpeedMarketsAMMUtils)112631": {
+            "label": "contract ISpeedMarketsAMMUtils"
+          },
+          "t_contract(IAddressManager)110542": {
+            "label": "contract IAddressManager"
+          }
+        }
+      }
+    },
+    "fafecf686ab56e11166cadebdd430d93884b950c00b4810487082d49daeabc9a": {
+      "address": "0xC09dAeD5032d7b3fA2933bc836b9e7A9587BE5cc",
+      "txHash": "0x266da856212c27992472ce08ab778b378fa3cf058986b622a7794dbb19a71ba0",
+      "layout": {
+        "storage": [
+          {
+            "contract": "Initializable",
+            "label": "_initialized",
+            "type": "t_bool",
+            "src": "@openzeppelin/contracts-upgradeable/proxy/utils/Initializable.sol:39"
+          },
+          {
+            "contract": "Initializable",
+            "label": "_initializing",
+            "type": "t_bool",
+            "src": "@openzeppelin/contracts-upgradeable/proxy/utils/Initializable.sol:44"
+          },
+          {
+            "contract": "ProxyOwned",
+            "label": "owner",
+            "type": "t_address",
+            "src": "contracts/utils/proxy/solidity-0.8.0/ProxyOwned.sol:7"
+          },
+          {
+            "contract": "ProxyOwned",
+            "label": "nominatedOwner",
+            "type": "t_address",
+            "src": "contracts/utils/proxy/solidity-0.8.0/ProxyOwned.sol:8"
+          },
+          {
+            "contract": "ProxyOwned",
+            "label": "_initialized",
+            "type": "t_bool",
+            "src": "contracts/utils/proxy/solidity-0.8.0/ProxyOwned.sol:9"
+          },
+          {
+            "contract": "ProxyOwned",
+            "label": "_transferredAtInit",
+            "type": "t_bool",
+            "src": "contracts/utils/proxy/solidity-0.8.0/ProxyOwned.sol:10"
+          },
+          {
+            "contract": "ProxyPausable",
+            "label": "lastPauseTime",
+            "type": "t_uint256",
+            "src": "contracts/utils/proxy/solidity-0.8.0/ProxyPausable.sol:11"
+          },
+          {
+            "contract": "ProxyPausable",
+            "label": "paused",
+            "type": "t_bool",
+            "src": "contracts/utils/proxy/solidity-0.8.0/ProxyPausable.sol:12"
+          },
+          {
+            "contract": "ProxyReentrancyGuard",
+            "label": "_guardCounter",
+            "type": "t_uint256",
+            "src": "contracts/utils/proxy/solidity-0.8.0/ProxyReentrancyGuard.sol:19"
+          },
+          {
+            "contract": "ProxyReentrancyGuard",
+            "label": "_initialized",
+            "type": "t_bool",
+            "src": "contracts/utils/proxy/solidity-0.8.0/ProxyReentrancyGuard.sol:20"
+          },
+          {
+            "contract": "ChainedSpeedMarketsAMM",
+            "label": "sUSD",
+            "type": "t_contract(IERC20Upgradeable)8368",
+            "src": "contracts/SpeedMarkets/ChainedSpeedMarketsAMM.sol:55"
+          },
+          {
+            "contract": "ChainedSpeedMarketsAMM",
+            "label": "_activeMarkets",
+            "type": "t_struct(AddressSet)119927_storage",
+            "src": "contracts/SpeedMarkets/ChainedSpeedMarketsAMM.sol:57"
+          },
+          {
+            "contract": "ChainedSpeedMarketsAMM",
+            "label": "_maturedMarkets",
+            "type": "t_struct(AddressSet)119927_storage",
+            "src": "contracts/SpeedMarkets/ChainedSpeedMarketsAMM.sol:58"
+          },
+          {
+            "contract": "ChainedSpeedMarketsAMM",
+            "label": "_activeMarketsPerUser",
+            "type": "t_mapping(t_address,t_struct(AddressSet)119927_storage)",
+            "src": "contracts/SpeedMarkets/ChainedSpeedMarketsAMM.sol:60"
+          },
+          {
+            "contract": "ChainedSpeedMarketsAMM",
+            "label": "_maturedMarketsPerUser",
+            "type": "t_mapping(t_address,t_struct(AddressSet)119927_storage)",
+            "src": "contracts/SpeedMarkets/ChainedSpeedMarketsAMM.sol:61"
+          },
+          {
+            "contract": "ChainedSpeedMarketsAMM",
+            "label": "minChainedMarkets",
+            "type": "t_uint256",
+            "src": "contracts/SpeedMarkets/ChainedSpeedMarketsAMM.sol:63"
+          },
+          {
+            "contract": "ChainedSpeedMarketsAMM",
+            "label": "maxChainedMarkets",
+            "type": "t_uint256",
+            "src": "contracts/SpeedMarkets/ChainedSpeedMarketsAMM.sol:64"
+          },
+          {
+            "contract": "ChainedSpeedMarketsAMM",
+            "label": "minTimeFrame",
+            "type": "t_uint64",
+            "src": "contracts/SpeedMarkets/ChainedSpeedMarketsAMM.sol:66"
+          },
+          {
+            "contract": "ChainedSpeedMarketsAMM",
+            "label": "maxTimeFrame",
+            "type": "t_uint64",
+            "src": "contracts/SpeedMarkets/ChainedSpeedMarketsAMM.sol:67"
+          },
+          {
+            "contract": "ChainedSpeedMarketsAMM",
+            "label": "minBuyinAmount",
+            "type": "t_uint256",
+            "src": "contracts/SpeedMarkets/ChainedSpeedMarketsAMM.sol:69"
+          },
+          {
+            "contract": "ChainedSpeedMarketsAMM",
+            "label": "maxBuyinAmount",
+            "type": "t_uint256",
+            "src": "contracts/SpeedMarkets/ChainedSpeedMarketsAMM.sol:70"
+          },
+          {
+            "contract": "ChainedSpeedMarketsAMM",
+            "label": "maxProfitPerIndividualMarket",
+            "type": "t_uint256",
+            "src": "contracts/SpeedMarkets/ChainedSpeedMarketsAMM.sol:72"
+          },
+          {
+            "contract": "ChainedSpeedMarketsAMM",
+            "label": "payoutMultiplier",
+            "type": "t_uint256",
+            "src": "contracts/SpeedMarkets/ChainedSpeedMarketsAMM.sol:74"
+          },
+          {
+            "contract": "ChainedSpeedMarketsAMM",
+            "label": "maxRisk",
+            "type": "t_uint256",
+            "src": "contracts/SpeedMarkets/ChainedSpeedMarketsAMM.sol:76"
+          },
+          {
+            "contract": "ChainedSpeedMarketsAMM",
+            "label": "currentRisk",
+            "type": "t_uint256",
+            "src": "contracts/SpeedMarkets/ChainedSpeedMarketsAMM.sol:77"
+          },
+          {
+            "contract": "ChainedSpeedMarketsAMM",
+            "label": "chainedSpeedMarketMastercopy",
+            "type": "t_address",
+            "src": "contracts/SpeedMarkets/ChainedSpeedMarketsAMM.sol:79"
+          },
+          {
+            "contract": "ChainedSpeedMarketsAMM",
+            "label": "multicollateralEnabled",
+            "type": "t_bool",
+            "src": "contracts/SpeedMarkets/ChainedSpeedMarketsAMM.sol:81"
+          },
+          {
+            "contract": "ChainedSpeedMarketsAMM",
+            "label": "addressManager",
+            "type": "t_contract(IAddressManager)110542",
+            "src": "contracts/SpeedMarkets/ChainedSpeedMarketsAMM.sol:84"
+          },
+          {
+            "contract": "ChainedSpeedMarketsAMM",
+            "label": "payoutMultipliers",
+            "type": "t_array(t_uint256)dyn_storage",
+            "src": "contracts/SpeedMarkets/ChainedSpeedMarketsAMM.sol:88"
+          }
+        ],
+        "types": {
+          "t_contract(IERC20Upgradeable)8368": {
+            "label": "contract IERC20Upgradeable"
+          },
+          "t_struct(AddressSet)119927_storage": {
+            "label": "struct AddressSetLib.AddressSet",
+            "members": [
+              {
+                "label": "elements",
+                "type": "t_array(t_address)dyn_storage"
+              },
+              {
+                "label": "indices",
+                "type": "t_mapping(t_address,t_uint256)"
+              }
+            ]
+          },
+          "t_array(t_address)dyn_storage": {
+            "label": "address[]"
+          },
+          "t_address": {
+            "label": "address"
+          },
+          "t_mapping(t_address,t_uint256)": {
+            "label": "mapping(address => uint256)"
+          },
+          "t_uint256": {
+            "label": "uint256"
+          },
+          "t_mapping(t_address,t_struct(AddressSet)119927_storage)": {
+            "label": "mapping(address => struct AddressSetLib.AddressSet)"
+          },
+          "t_uint64": {
+            "label": "uint64"
+          },
+          "t_bool": {
+            "label": "bool"
+          },
+          "t_contract(IAddressManager)110542": {
+            "label": "contract IAddressManager"
+          },
+          "t_array(t_uint256)dyn_storage": {
+            "label": "uint256[]"
+          }
+        }
+      }
+    },
+    "dd400da1baa7c67b074b88552be80bb8717c84bbde01ec0a0dbfcaed4cfea6fc": {
+      "address": "0x93C7401C367c07eCb13E6C79E8262CAF09c61f66",
+      "txHash": "0x5d25140b1eba250d7b58da82ba90445ff57a3f763cac0f2cfa548dd84d827db4",
+      "layout": {
+        "storage": [
+          {
+            "contract": "Initializable",
+            "label": "_initialized",
+            "type": "t_bool",
+            "src": "@openzeppelin/contracts-upgradeable/proxy/utils/Initializable.sol:39"
+          },
+          {
+            "contract": "Initializable",
+            "label": "_initializing",
+            "type": "t_bool",
+            "src": "@openzeppelin/contracts-upgradeable/proxy/utils/Initializable.sol:44"
+          },
+          {
+            "contract": "ProxyOwned",
+            "label": "owner",
+            "type": "t_address",
+            "src": "contracts/utils/proxy/solidity-0.8.0/ProxyOwned.sol:7"
+          },
+          {
+            "contract": "ProxyOwned",
+            "label": "nominatedOwner",
+            "type": "t_address",
+            "src": "contracts/utils/proxy/solidity-0.8.0/ProxyOwned.sol:8"
+          },
+          {
+            "contract": "ProxyOwned",
+            "label": "_initialized",
+            "type": "t_bool",
+            "src": "contracts/utils/proxy/solidity-0.8.0/ProxyOwned.sol:9"
+          },
+          {
+            "contract": "ProxyOwned",
+            "label": "_transferredAtInit",
+            "type": "t_bool",
+            "src": "contracts/utils/proxy/solidity-0.8.0/ProxyOwned.sol:10"
+          },
+          {
+            "contract": "ProxyPausable",
+            "label": "lastPauseTime",
+            "type": "t_uint256",
+            "src": "contracts/utils/proxy/solidity-0.8.0/ProxyPausable.sol:11"
+          },
+          {
+            "contract": "ProxyPausable",
+            "label": "paused",
+            "type": "t_bool",
+            "src": "contracts/utils/proxy/solidity-0.8.0/ProxyPausable.sol:12"
+          },
+          {
+            "contract": "SpeedMarketsAMMData",
+            "label": "speedMarketsAMM",
+            "type": "t_address",
+            "src": "contracts/SpeedMarkets/SpeedMarketsAMMData.sol:19"
+          },
+          {
+            "contract": "SpeedMarketsAMMData",
+            "label": "chainedSpeedMarketsAMM",
+            "type": "t_address",
+            "src": "contracts/SpeedMarkets/SpeedMarketsAMMData.sol:21"
+          }
+        ],
+        "types": {
+          "t_address": {
+            "label": "address"
+          },
+          "t_uint256": {
+            "label": "uint256"
+          },
+          "t_bool": {
+            "label": "bool"
+          }
+        }
+      }
+    },
+    "23bd87a1428cf01aa6a1ccadecb87f65697b75a7b0b4c7daa8b1fd3e6902727c": {
+      "address": "0x4b7e18c730e533cb1eE043bde5035E08aA25DD5b",
+      "txHash": "0x991e7a28ab681fb65cab04ba9354285237e3bcea540d6df56c4a92a9e091cadf",
+      "layout": {
+        "storage": [
+          {
+            "contract": "Initializable",
+            "label": "_initialized",
+            "type": "t_bool",
+            "src": "@openzeppelin/contracts-upgradeable/proxy/utils/Initializable.sol:39"
+          },
+          {
+            "contract": "Initializable",
+            "label": "_initializing",
+            "type": "t_bool",
+            "src": "@openzeppelin/contracts-upgradeable/proxy/utils/Initializable.sol:44"
+          },
+          {
+            "contract": "ProxyOwned",
+            "label": "owner",
+            "type": "t_address",
+            "src": "contracts/utils/proxy/solidity-0.8.0/ProxyOwned.sol:7"
+          },
+          {
+            "contract": "ProxyOwned",
+            "label": "nominatedOwner",
+            "type": "t_address",
+            "src": "contracts/utils/proxy/solidity-0.8.0/ProxyOwned.sol:8"
+          },
+          {
+            "contract": "ProxyOwned",
+            "label": "_initialized",
+            "type": "t_bool",
+            "src": "contracts/utils/proxy/solidity-0.8.0/ProxyOwned.sol:9"
+          },
+          {
+            "contract": "ProxyOwned",
+            "label": "_transferredAtInit",
+            "type": "t_bool",
+            "src": "contracts/utils/proxy/solidity-0.8.0/ProxyOwned.sol:10"
+          },
+          {
+            "contract": "ProxyPausable",
+            "label": "lastPauseTime",
+            "type": "t_uint256",
+            "src": "contracts/utils/proxy/solidity-0.8.0/ProxyPausable.sol:11"
+          },
+          {
+            "contract": "ProxyPausable",
+            "label": "paused",
+            "type": "t_bool",
+            "src": "contracts/utils/proxy/solidity-0.8.0/ProxyPausable.sol:12"
+          },
+          {
+            "contract": "SpeedMarketsAMMData",
+            "label": "speedMarketsAMM",
+            "type": "t_address",
+            "src": "contracts/SpeedMarkets/SpeedMarketsAMMData.sol:21"
+          },
+          {
+            "contract": "SpeedMarketsAMMData",
+            "label": "chainedSpeedMarketsAMM",
+            "type": "t_address",
+            "src": "contracts/SpeedMarkets/SpeedMarketsAMMData.sol:23"
+          }
+        ],
+        "types": {
+          "t_address": {
+            "label": "address"
+          },
+          "t_uint256": {
+            "label": "uint256"
+          },
+          "t_bool": {
+            "label": "bool"
           }
         }
       }
